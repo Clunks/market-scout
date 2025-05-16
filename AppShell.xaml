@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MarketScout.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MarketScout"
+    xmlns:pages="clr-namespace:MarketScout.Pages"
+    
+    Shell.FlyoutBehavior="Disabled"
+    Shell.NavBarIsVisible="False"
+    >
+
+    <TabBar
+        x:Name="TabBar">
+        <ShellContent
+            x:Name="Search"
+            ContentTemplate="{DataTemplate pages:Search}" 
+            Route="Search"
+            Icon="icon_search"/>
+        <ShellContent
+            x:Name="Properties"
+            ContentTemplate="{DataTemplate pages:Properties}"
+            Route="Properties"
+            Icon="icon_properties"/>
+        <ShellContent
+            x:Name="Bookmarks"
+            ContentTemplate="{DataTemplate pages:Bookmarks}"
+            Route="Bookmarks"
+            Icon="icon_bookmarks"/>
+    </TabBar>
+</Shell>

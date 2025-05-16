@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="MarketScout.Pages.Search"
+             
+             xmlns:models="clr-namespace:MarketScout.Models"
+             x:DataType="models:SearchPage"
+             >
+
+    <FlexLayout
+        Direction="Column"
+        AlignItems="Stretch"
+        Wrap="NoWrap"
+        >
+        <FlexLayout
+            FlexLayout.Grow="1"
+            
+            Direction="Row"
+            AlignItems="Stretch"
+            Wrap="NoWrap"
+            >
+            <Entry
+                x:Name="Entry_postcode"
+                
+                FlexLayout.Grow="3"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                Placeholder="Enter a postcode"
+                
+                Focused="PostcodeFocused"
+                Unfocused="PostcodeUnfocused"
+                TextChanged="EditPostcode"
+                />
+            <Picker
+                x:Name="Picker_postcode_range"
+                
+                FlexLayout.Grow="2"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding PostcodeRanges}"
+                
+                SelectedIndexChanged="EditPostcodeRange"
+                />
+        </FlexLayout>
+        <FlexLayout
+            FlexLayout.Grow="1"
+            
+            Direction="Row"
+            AlignItems="Stretch"
+            Wrap="NoWrap"
+            >
+            <Picker
+                x:Name="Picker_price_min"
+                
+                FlexLayout.Grow="3"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding PricesMin}"
+                
+                SelectedIndexChanged="EditPriceMin"
+                />
+            <Picker
+                x:Name="Picker_price_max"
+                
+                FlexLayout.Grow="3"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding PricesMax}"
+                
+                SelectedIndexChanged="EditPriceMax"
+                />
+            <Picker
+                x:Name="Picker_yield_min"
+                
+                FlexLayout.Grow="2"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding Yields}"
+                
+                SelectedIndexChanged="EditYieldMin"
+                />
+        </FlexLayout>
+        <FlexLayout
+            FlexLayout.Grow="1"
+            
+            Direction="Row"
+            AlignItems="Stretch"
+            Wrap="NoWrap"
+            >
+            <Picker
+                x:Name="Picker_bedrooms_min"
+                
+                FlexLayout.Grow="1"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"   
+                
+                ItemsSource ="{Binding BedroomsMin}"
+                
+                SelectedIndexChanged="EditBedroomMin"
+                />
+            <Picker
+                x:Name="Picker_bedrooms_max"
+                
+                FlexLayout.Grow="1"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource ="{Binding BedroomsMax}"
+                
+                SelectedIndexChanged="EditBedroomMax"
+                />
+            <Picker
+                x:Name="Picker_bathrooms_min"
+                
+                FlexLayout.Grow="1"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding BathroomsMin}"
+                
+                SelectedIndexChanged="EditBathroomMin"
+                />
+            <Picker
+                x:Name="Picker_bathrooms_max"
+                
+                FlexLayout.Grow="1"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="End"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                
+                ItemsSource="{Binding BathroomsMax}"
+                
+                SelectedIndexChanged="EditBathroomMax"
+                />
+        </FlexLayout>
+        <FlexLayout
+            x:Name="Flex_property_type"
+            
+            FlexLayout.Grow="3"
+            Direction="Row"
+            JustifyContent="SpaceEvenly"
+            AlignItems="Center"
+            AlignContent="SpaceEvenly"
+            Wrap="Wrap"
+            />
+        <FlexLayout
+            x:Name="Flex_search_terms"
+    
+            FlexLayout.Grow="1.5"
+            Direction="Row"
+            JustifyContent="SpaceEvenly"
+            AlignItems="Center"
+            AlignContent="SpaceEvenly"
+            Wrap="Wrap"
+            />
+        <Button
+            FlexLayout.Grow="1"
+            
+            Margin="5"
+            
+            FontAutoScalingEnabled="True"
+            FontAttributes="Bold"
+            FontSize="25"
+            Text="Search"
+            
+            Clicked="StartSearch"
+            />
+    </FlexLayout>
+</ContentPage>
+
+
+<!--min price 
+    max price
+    
+    yeild %
+    
+    
+    min beds 
+    max beds
+    
+    Property types (multi select grid)
+    
+    min bath
+    max bath
+    
+    search terms (multi select grid) (Auction, HMO, Student, Land, Etc.)-->
