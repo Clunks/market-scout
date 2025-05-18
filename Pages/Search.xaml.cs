@@ -294,6 +294,10 @@ public partial class Search : ContentPage
     private void StartSearch(object sender, EventArgs args)
     {
         ((AppShell)App.Current.MainPage).SelectTab(2);
+
+        // get properties paage
+
+        //push search object into a ethod on that page
     }
     #endregion
 }

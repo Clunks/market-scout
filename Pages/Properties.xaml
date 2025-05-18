@@ -3,11 +3,169 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              
              x:Class="MarketScout.Pages.Properties"
+             
+             xmlns:models="clr-namespace:MarketScout.Models"
              >
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+
+    <CollectionView
+        x:Name="Collection_properties"
+        RemainingItemsThreshold="5"
+        RemainingItemsThresholdReached="FetchNextData"
+        ItemSizingStrategy="MeasureFirstItem"
+        >
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout
+                Orientation="Vertical"
+                ItemSpacing="50"
+                SnapPointsType="Mandatory"
+                SnapPointsAlignment="Start"
+                />
+        </CollectionView.ItemsLayout>
+        <CollectionView.Header>
+            <Label
+                Text="Properties"
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                />
+            <!--sort options price asc desc etc-->
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate
+                x:DataType="models:PropertyCard">
+                <SwipeView>
+                    <SwipeView.RightItems>
+                        <SwipeItems
+                            Mode="Execute">
+                            <SwipeItem
+                                Text="Bookmark"
+                                BackgroundColor="{StaticResource Color_Accent}"
+                                />
+                        </SwipeItems>
+                    </SwipeView.RightItems>
+                    <!--<Frame></Frame>-->
+                    <Grid
+                        Margin="10"
+                        RowSpacing="5">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="2*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="1.5*" />
+                            <RowDefinition Height="1.2*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <CarouselView
+                            Grid.Row="0"
+                            Grid.Column="0"
+                        
+                            Grid.RowSpan="5"
+                            />
+                        <Label
+                            Grid.Row="5"
+                            Grid.Column="0"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            LineBreakMode="NoWrap"
+                        
+                            Text="{Binding Price}"
+                            />
+                        <Label
+                            Grid.Row="6"
+                            Grid.Column="0"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="11"
+                            LineBreakMode="NoWrap"
+                        
+                            Text="{Binding PriceInfo}"
+                            />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="11"
+                            LineBreakMode="WordWrap"
+                        
+                            Text="{Binding Address}"
+                            />
+                        <Label
+                            Grid.Row="1"
+                            Grid.Column="1"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="11"
+                            LineBreakMode="NoWrap"
+                        
+                            Text="{Binding PropertyType}"
+                            />
+                        <Label
+                            Grid.Row="2"
+                            Grid.Column="1"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="11"
+                            LineBreakMode="NoWrap"
+                        
+                            Text="{Binding StationDist}"
+                            />
+                        <Label
+                            Grid.Row="3"
+                            Grid.Column="1"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="10"
+                            LineBreakMode="TailTruncation"
+                        
+                            Text="{Binding Description}"
+                            />
+                        <Label
+                            Grid.Row="4"
+                            Grid.Column="1"
+                        
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            LineBreakMode="NoWrap"
+                        
+                            Text="{Binding DateAddedBy}"
+                            />
+                    </Grid>
+                </SwipeView>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Label
+                Text="End of properties"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                />
+        </CollectionView.Footer>
+    </CollectionView>
 </ContentPage>

@@ -14,16 +14,19 @@
         x:Name="TabBar">
         <ShellContent
             x:Name="Search"
+            Title="Search"
             ContentTemplate="{DataTemplate pages:Search}" 
             Route="Search"
             Icon="icon_search"/>
         <ShellContent
             x:Name="Properties"
+            Title="Properties"
             ContentTemplate="{DataTemplate pages:Properties}"
             Route="Properties"
             Icon="icon_properties"/>
         <ShellContent
             x:Name="Bookmarks"
+            Title="Bookmarks"
             ContentTemplate="{DataTemplate pages:Bookmarks}"
             Route="Bookmarks"
             Icon="icon_bookmarks"/>
