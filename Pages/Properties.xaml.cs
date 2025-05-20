@@ -7,6 +7,22 @@ public partial class Properties : ContentPage
 {
     ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
+    ObservableCollection<ImageString> imglist = new ObservableCollection<ImageString>()
+    {
+        new ImageString() { Image = "https://media.istockphoto.com/id/520091428/photo/bengal-tiger-on-a-tree-wildlife-shot.jpg?s=612x612&w=0&k=20&c=pTTryfTv0LweZztdqNyFjPKpo7Y9tZxlJ3GND3yNlE4=" },
+        new ImageString() { Image = "https://www.bbcearth.com/news/all-fur-and-games-why-do-animals-play" },
+        new ImageString() { Image = "https://www.ifaw.org/uk/journal/20-of-the-most-fascinating-animals-in-north-america" },
+        new ImageString() { Image = "https://kids.nationalgeographic.com/animals" },
+        new ImageString() { Image = "https://www.bornfree.org.uk/animals/" },
+        new ImageString() { Image = "https://www.wwf.org.uk/learn/wildlife" },
+        new ImageString() { Image = "https://www.countryliving.com/life/kids-pets/g2659/baby-animal-photos/" },
+        new ImageString() { Image = "https://www.chesterzoo.org/animals" },
+        new ImageString() { Image = "https://www.natgeokids.com/uk/discover/animals/general-animals/autumn-animals/" },
+        new ImageString() { Image = "https://www.animalfunfacts.net/knowledge/362-animals-of-the-forest.html" },
+        new ImageString() { Image = "https://m.facebook.com/100064520299801/photos/934321108728557/" },
+        new ImageString() { Image = "https://www.aaha.org/resources/what-to-do-if-you-encounter-a-wild-animal/" }
+    };
+
     public Properties()
 	{
 		InitializeComponent();
@@ -20,6 +36,7 @@ public partial class Properties : ContentPage
 	{
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 2,500,000",
             PriceInfo = "Price per month",
             Address = "1234 Main St, Quezon City",
@@ -32,6 +49,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 1,200,000",
             PriceInfo = "Price per month",
             Address = "5678 Elm St, Quezon City",
@@ -44,6 +62,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 3,000,000",
             PriceInfo = "Price per month",
             Address = "9101 Oak St, Quezon City",
@@ -56,6 +75,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 1,800,000",
             PriceInfo = "Price per month",
             Address = "1213 Pine St, Quezon City",
@@ -68,6 +88,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 2,200,000",
             PriceInfo = "Price per month",
             Address = "1415 Maple St, Quezon City",
@@ -80,6 +101,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 1,500,000",
             PriceInfo = "Price per month",
             Address = "1617 Cedar St, Quezon City",
@@ -92,6 +114,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 2,800,000",
             PriceInfo = "Price per month",
             Address = "1819 Birch St, Quezon City",
@@ -104,6 +127,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 1,700,000",
             PriceInfo = "Price per month",
             Address = "2021 Spruce St, Quezon City",
@@ -116,6 +140,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 2,400,000",
             PriceInfo = "Price per month",
             Address = "2223 Fir St, Quezon City",
@@ -128,6 +153,7 @@ public partial class Properties : ContentPage
 
         properties.Add(new PropertyCard
         {
+            Images = imglist,
             Price = "£ 1,900,000",
             PriceInfo = "Price per month",
             Address = "2425 Willow St, Quezon City",
@@ -157,5 +183,10 @@ public partial class Properties : ContentPage
             });
             count++;
         }
+    }
+
+    private void ViewProperty(object sender, SelectionChangedEventArgs e)
+    {
+        Collection_properties.SelectedItem = null;
     }
 }

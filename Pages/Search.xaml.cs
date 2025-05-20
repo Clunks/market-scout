@@ -25,38 +25,41 @@ public partial class Search : ContentPage
 
         // Postcode
         searchPage.PostcodeRanges = PostcodeRangeDict.PostcodeRanges.Select(x => x.Key).ToList();
-        Picker_postcode_range.SelectedIndex = 0;
 
         // Price
         searchPage.PricesMin = PriceMinDict.PricesMin.Select(x => x.Key).ToList();
-        Picker_price_min.SelectedIndex = 0;
 
         searchPage.PricesMax = PriceMaxDict.PricesMax.Select(x => x.Key).ToList();
-        Picker_price_max.SelectedIndex = 0;
         
         searchPage.Yields = YieldDict.Yields.Select(x => x.Key).ToList();
-        Picker_yield_min.SelectedIndex = 0;
 
         // Bedrooms & Bathrooms
-        Picker_bedrooms_min.SelectedIndex = 0;
         searchPage.BedroomsMin = BedroomMinDict.BedroomsMin.Select(x => x.Key).ToList();
         
-        Picker_bedrooms_max.SelectedIndex = 0;
         searchPage.BedroomsMax = BedroomMaxDict.BedroomsMax.Select(x => x.Key).ToList();
         
-        Picker_bathrooms_min.SelectedIndex = 0;
         searchPage.BathroomsMin = BathroomMinDict.BathroomsMin.Select(x => x.Key).ToList();
 
-        Picker_bathrooms_max.SelectedIndex = 0;
         searchPage.BathroomsMax = BathroomMaxDict.BathroomsMax.Select(x => x.Key).ToList();
+
+        // Set Binding
+        BindingContext = searchPage;
+
+        // Set Default Options
+        Picker_postcode_range.SelectedIndex = 0;
+        Picker_price_min.SelectedIndex = 0;
+        Picker_price_max.SelectedIndex = 0;
+        Picker_yield_min.SelectedIndex = 0;
+        Picker_bedrooms_min.SelectedIndex = 0;
+        Picker_bedrooms_max.SelectedIndex = 0;
+        Picker_bathrooms_min.SelectedIndex = 0;
+        Picker_bathrooms_max.SelectedIndex = 0;
 
         // Property Types
         AddPropertyTypeButtons();
 
         // Search Terms
         AddSearchTermButtons();
-
-        BindingContext = searchPage;
     }
 
     public void AddPropertyTypeButtons()
@@ -65,21 +68,22 @@ public partial class Search : ContentPage
         {
             Toggle toggle = new Toggle()
             {
-                HeightRequest = 90,
-                WidthRequest = 90,
-
-                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom,0),
+                Margin = 5,
 
                 FontAutoScalingEnabled = true,
                 FontAttributes = FontAttributes.Bold,
                 FontSize = 10,
                 LineBreakMode = LineBreakMode.WordWrap,
-                Text = propertyType
+                Text = propertyType,
+
+                ImageSource = ImageSource.FromFile($"{propertyType.ToLower().Substring(0, 3)}48.png"),
+
+                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
             };
 
-            SetButtonImage(toggle);
-
             toggle.Clicked += async (s, e) => SelectPropertyType(s, e);
+
+            FlexLayout.SetBasis(toggle, new FlexBasis(0.25f, true));
 
             Flex_property_type.Add(toggle);
         }
@@ -91,28 +95,25 @@ public partial class Search : ContentPage
         {
             Toggle toggle = new Toggle()
             {
-                HeightRequest = 90,
-                WidthRequest = 90,
-
-                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
+                Margin = 5,
 
                 FontAutoScalingEnabled = true,
                 FontAttributes = FontAttributes.Bold,
                 FontSize = 10,
+                LineBreakMode = LineBreakMode.WordWrap,
                 Text = searchTerm,
-            };
 
-            SetButtonImage(toggle);
+                ImageSource = ImageSource.FromFile($"{searchTerm.ToLower().Substring(0, 3)}48.png"),
+
+                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
+            };
 
             toggle.Clicked += async (s, e) => SelectSearchTerm(s, e);
 
+            FlexLayout.SetBasis(toggle, new FlexBasis(0.25f, true));
+
             Flex_search_terms.Add(toggle);
         }
-    }
-
-    public void SetButtonImage(Button button)
-    {
-        button.ImageSource = new FileImageSource { File = $"{button.Text.ToLower().Substring(0,3)}48.png" };
     }
 
     #region Event Handlers

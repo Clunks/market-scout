@@ -191,15 +191,43 @@
                 SelectedIndexChanged="EditBathroomMax"
                 />
         </FlexLayout>
+        <Label
+            FlexLayout.Grow="0.5"
+            
+            Margin="5"
+            
+            HorizontalTextAlignment="Start"
+            VerticalTextAlignment="End"
+            FontAutoScalingEnabled="True"
+            FontAttributes="Bold"
+            FontSize="15"
+            LineBreakMode="NoWrap"
+                        
+            Text="Property types:"
+            />
         <FlexLayout
             x:Name="Flex_property_type"
             
             FlexLayout.Grow="3"
             Direction="Row"
             JustifyContent="SpaceEvenly"
-            AlignItems="Center"
-            AlignContent="SpaceEvenly"
+            AlignItems="Stretch"
+            AlignContent="Stretch"
             Wrap="Wrap"
+        />
+        <Label
+            FlexLayout.Grow="0.5"
+            
+            Margin="5"
+            
+            HorizontalTextAlignment="Start"
+            VerticalTextAlignment="End"
+            FontAutoScalingEnabled="True"
+            FontAttributes="Bold"
+            FontSize="15"
+            LineBreakMode="NoWrap"
+            
+            Text="Property search terms:"
             />
         <FlexLayout
             x:Name="Flex_search_terms"
@@ -207,8 +235,8 @@
             FlexLayout.Grow="1.5"
             Direction="Row"
             JustifyContent="SpaceEvenly"
-            AlignItems="Center"
-            AlignContent="SpaceEvenly"
+            AlignItems="Stretch"
+            AlignContent="Stretch"
             Wrap="Wrap"
             />
         <Button

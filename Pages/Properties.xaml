@@ -12,15 +12,22 @@
         RemainingItemsThreshold="5"
         RemainingItemsThresholdReached="FetchNextData"
         ItemSizingStrategy="MeasureFirstItem"
+        SelectionMode="Single"
+        SelectionChanged="ViewProperty"
         >
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
                 Orientation="Vertical"
-                ItemSpacing="50"
+                ItemSpacing="0"
                 SnapPointsType="Mandatory"
                 SnapPointsAlignment="Start"
                 />
         </CollectionView.ItemsLayout>
+        <CollectionView.EmptyView>
+            <ContentView>
+            <!--add empty view / loading template-->
+            </ContentView>
+        </CollectionView.EmptyView>
         <CollectionView.Header>
             <Label
                 Text="Properties"
@@ -33,37 +40,85 @@
             <DataTemplate
                 x:DataType="models:PropertyCard">
                 <SwipeView>
+                    <SwipeView.LeftItems>
+                        <SwipeItems
+                            Mode="Execute">
+                            <SwipeItem
+                                Text="Delete"
+                                BackgroundColor="Red"
+                                />
+                        </SwipeItems>
+                    </SwipeView.LeftItems>
                     <SwipeView.RightItems>
                         <SwipeItems
                             Mode="Execute">
                             <SwipeItem
                                 Text="Bookmark"
-                                BackgroundColor="{StaticResource Color_Accent}"
+                                BackgroundColor="Goldenrod"
                                 />
                         </SwipeItems>
                     </SwipeView.RightItems>
                     <!--<Frame></Frame>-->
                     <Grid
-                        Margin="10"
-                        RowSpacing="5">
+                        Padding="10"
+                        RowSpacing="5"
+                        ColumnSpacing="10"
+                        BackgroundColor="{StaticResource Background}">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
-                            <RowDefinition Height="2*" />
+                            <RowDefinition Height="2.3*" />
                             <RowDefinition Height="*" />
-                            <RowDefinition Height="1.5*" />
-                            <RowDefinition Height="1.2*" />
+                            <RowDefinition Height="1.3*" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <CarouselView
+                            x:Name="Carousel_images"
+                            
                             Grid.Row="0"
                             Grid.Column="0"
                         
-                            Grid.RowSpan="5"
+                            Grid.RowSpan="4"
+                            
+                            ItemsSource="{Binding Images}"
+                            
+                            PeekAreaInsets="0"
+                            HorizontalOptions="Fill"
+                            >
+                            <CarouselView.ItemsLayout>
+                                <LinearItemsLayout
+                                    Orientation="Horizontal"
+                                    ItemSpacing="0"
+                                    SnapPointsType="Mandatory"
+                                    SnapPointsAlignment="Center"
+                                    />
+                            </CarouselView.ItemsLayout>
+                            <CarouselView.EmptyView>
+                                <ContentView>
+                                    <!--add empty view / loading template-->
+                                </ContentView>
+                            </CarouselView.EmptyView>
+                            <CarouselView.ItemTemplate>
+                                <DataTemplate
+                                    x:DataType="models:ImageString"
+                                    >
+                                    <Image
+                                        Source="{Binding Image}"
+                                        
+                                        Aspect="Center"
+                                        HorizontalOptions="Fill"
+                                        />
+                                </DataTemplate>
+                            </CarouselView.ItemTemplate>
+                        </CarouselView>
+                        <IndicatorView
+                            Grid.Row="0"
+                            Grid.Column="4"
                             />
                         <Label
                             Grid.Row="5"
@@ -140,6 +195,7 @@
                             FontAttributes="None"
                             FontSize="10"
                             LineBreakMode="TailTruncation"
+                            MaxLines="3"
                         
                             Text="{Binding Description}"
                             />
