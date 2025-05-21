@@ -5,7 +5,7 @@ namespace MarketScout.Views;
 
 public partial class PropertyList : ContentView
 {
-	public PropertyList(ObservableCollection<PropertyCard> properties)
+    public PropertyList()// ObservableCollection<PropertyCard> properties)
 	{
 		InitializeComponent();
 
