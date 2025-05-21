@@ -8,44 +8,18 @@ namespace MarketScout.Pages;
 
 public partial class Search : ContentPage
 {
-    private SearchPage searchPage { get; set; } = new SearchPage();
-
     private SearchParams searchParams { get; set; } = new SearchParams();
 
     public Search()
     {
         InitializeComponent();
 
-        InitSearch();
+        BindingContext = new SearchPage();
     }
 
-    public void InitSearch()
+    public void UpdateBinding(object sender, EventArgs eventArgs)
     {
-        searchPage = new SearchPage();
-
-        // Postcode
-        searchPage.PostcodeRanges = PostcodeRangeDict.PostcodeRanges.Select(x => x.Key).ToList();
-
-        // Price
-        searchPage.PricesMin = PriceMinDict.PricesMin.Select(x => x.Key).ToList();
-
-        searchPage.PricesMax = PriceMaxDict.PricesMax.Select(x => x.Key).ToList();
-        
-        searchPage.Yields = YieldDict.Yields.Select(x => x.Key).ToList();
-
-        // Bedrooms & Bathrooms
-        searchPage.BedroomsMin = BedroomMinDict.BedroomsMin.Select(x => x.Key).ToList();
-        
-        searchPage.BedroomsMax = BedroomMaxDict.BedroomsMax.Select(x => x.Key).ToList();
-        
-        searchPage.BathroomsMin = BathroomMinDict.BathroomsMin.Select(x => x.Key).ToList();
-
-        searchPage.BathroomsMax = BathroomMaxDict.BathroomsMax.Select(x => x.Key).ToList();
-
-        // Set Binding
-        BindingContext = searchPage;
-
-        // Set Default Options
+        // Set Picker Defualt Options
         Picker_postcode_range.SelectedIndex = 0;
         Picker_price_min.SelectedIndex = 0;
         Picker_price_max.SelectedIndex = 0;
@@ -55,59 +29,19 @@ public partial class Search : ContentPage
         Picker_bathrooms_min.SelectedIndex = 0;
         Picker_bathrooms_max.SelectedIndex = 0;
 
-        // Property Types
-        AddPropertyTypeButtons();
-
-        // Search Terms
-        AddSearchTermButtons();
-    }
-
-    public void AddPropertyTypeButtons()
-    {
-        foreach (string propertyType in PropertyTypeDict.PropertyTypes)
+        // Add Property Type Buttons
+        foreach (Toggle toggle in ((SearchPage)BindingContext).PropertyTypes)
         {
-            Toggle toggle = new Toggle()
-            {
-                Margin = 5,
-
-                FontAutoScalingEnabled = true,
-                FontAttributes = FontAttributes.Bold,
-                FontSize = 10,
-                LineBreakMode = LineBreakMode.WordWrap,
-                Text = propertyType,
-
-                ImageSource = ImageSource.FromFile($"{propertyType.ToLower().Substring(0, 3)}48.png"),
-
-                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
-            };
-
             toggle.Clicked += async (s, e) => SelectPropertyType(s, e);
 
             FlexLayout.SetBasis(toggle, new FlexBasis(0.25f, true));
 
             Flex_property_type.Add(toggle);
         }
-    }
 
-    public void AddSearchTermButtons()
-    {
-        foreach (string searchTerm in SearchTermDict.SearchTerms)
+        // Add Search Term Buttons
+        foreach (Toggle toggle in ((SearchPage)BindingContext).SearchTerms)
         {
-            Toggle toggle = new Toggle()
-            {
-                Margin = 5,
-
-                FontAutoScalingEnabled = true,
-                FontAttributes = FontAttributes.Bold,
-                FontSize = 10,
-                LineBreakMode = LineBreakMode.WordWrap,
-                Text = searchTerm,
-
-                ImageSource = ImageSource.FromFile($"{searchTerm.ToLower().Substring(0, 3)}48.png"),
-
-                ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
-            };
-
             toggle.Clicked += async (s, e) => SelectSearchTerm(s, e);
 
             FlexLayout.SetBasis(toggle, new FlexBasis(0.25f, true));
@@ -135,8 +69,7 @@ public partial class Search : ContentPage
 
     private void EditPostcodeRange(object sender, EventArgs args)
     {
-        Picker picker = (Picker)sender;
-        searchParams.postcodeRange = PostcodeRangeDict.PostcodeRanges[picker.Items[picker.SelectedIndex]];
+        searchParams.postcodeRange = PostcodeRangeDict.PostcodeRanges[Picker_postcode_range.SelectedItem.ToString()];
     }
 
     private void EditPriceMin(object sender, EventArgs args)

@@ -4,7 +4,7 @@
              
              x:Class="MarketScout.Views.PropertyList"
              
-             xmlns:models="clr-namespace:MarketScout.Models"
+             xmlns:Models="clr-namespace:MarketScout.Models"
              >
 
     <CollectionView
@@ -38,7 +38,7 @@
         </CollectionView.Header>
         <CollectionView.ItemTemplate>
             <DataTemplate
-            x:DataType="models:PropertyCard"
+            x:DataType="Models:PropertyCard"
             >
                 <!--<SwipeView>
                 <SwipeView.LeftItems>
@@ -102,9 +102,7 @@
                             </ContentView>
                         </CarouselView.EmptyView>
                         <CarouselView.ItemTemplate>
-                            <DataTemplate
-                                x:DataType="models:ImageString"
-                                >
+                            <DataTemplate>
                                 <Image
                                     Source="{Binding .}"
                                 
