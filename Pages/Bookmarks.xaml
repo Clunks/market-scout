@@ -4,9 +4,27 @@
              x:Class="MarketScout.Pages.Bookmarks"
              Title="Bookmarks">
     <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
+        <CarouselView>
+            <CarouselView.ItemsSource>
+                <x:Array Type="{x:Type x:String}">
+                    <x:String>"https://kids.nationalgeographic.com/animals"</x:String>
+                    <x:String>"https://www.bornfree.org.uk/animals/"</x:String>
+                    <x:String>"https://www.wwf.org.uk/learn/wildlife"</x:String>
+                    <x:String>"https://www.chesterzoo.org/animals"</x:String>
+                </x:Array>
+            </CarouselView.ItemsSource>
+            <CarouselView.ItemTemplate>
+                <DataTemplate>
+                    <VerticalStackLayout>
+                        <Label
+                            Text="{Binding .}"
+                            />
+                        <Image
+                            Source="{Binding .}"
+                            />
+                    </VerticalStackLayout>
+                </DataTemplate>
+            </CarouselView.ItemTemplate>
+        </CarouselView>
     </VerticalStackLayout>
 </ContentPage>

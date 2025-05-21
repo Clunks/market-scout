@@ -7,20 +7,28 @@ public partial class Properties : ContentPage
 {
     ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
+    //delete ImageString
+    //change obserable type to string
+    //change {binging image} to {binding .}
+
+    //below are links to web pages not images
+
+    //remove fills, and width requests for testing.
+
+    //test working images on bookmarks
+
     ObservableCollection<ImageString> imglist = new ObservableCollection<ImageString>()
     {
         new ImageString() { Image = "https://media.istockphoto.com/id/520091428/photo/bengal-tiger-on-a-tree-wildlife-shot.jpg?s=612x612&w=0&k=20&c=pTTryfTv0LweZztdqNyFjPKpo7Y9tZxlJ3GND3yNlE4=" },
-        new ImageString() { Image = "https://www.bbcearth.com/news/all-fur-and-games-why-do-animals-play" },
-        new ImageString() { Image = "https://www.ifaw.org/uk/journal/20-of-the-most-fascinating-animals-in-north-america" },
-        new ImageString() { Image = "https://kids.nationalgeographic.com/animals" },
-        new ImageString() { Image = "https://www.bornfree.org.uk/animals/" },
-        new ImageString() { Image = "https://www.wwf.org.uk/learn/wildlife" },
-        new ImageString() { Image = "https://www.countryliving.com/life/kids-pets/g2659/baby-animal-photos/" },
-        new ImageString() { Image = "https://www.chesterzoo.org/animals" },
-        new ImageString() { Image = "https://www.natgeokids.com/uk/discover/animals/general-animals/autumn-animals/" },
-        new ImageString() { Image = "https://www.animalfunfacts.net/knowledge/362-animals-of-the-forest.html" },
-        new ImageString() { Image = "https://m.facebook.com/100064520299801/photos/934321108728557/" },
-        new ImageString() { Image = "https://www.aaha.org/resources/what-to-do-if-you-encounter-a-wild-animal/" }
+        new ImageString() { Image = "https://cms.bbcearth.com/sites/default/files/2021-02/2g24m0k80001000.png" },
+        new ImageString() { Image = "https://d1jyxxz9imt9yb.cloudfront.net/medialib/4350/image/p1300x1300/AdobeStock_123823873_433578_reduced.webp" },
+        new ImageString() { Image = "https://i.natgeofe.com/k/63b1a8a7-0081-493e-8b53-81d01261ab5d/red-panda-full-body_4x3.jpg" },
+        new ImageString() { Image = "https://www.aaha.org/wp-content/uploads/2024/03/b5e516f1655346558958c939e85de37a-1000x682.jpg" },
+        new ImageString() { Image = "https://d1jyxxz9imt9yb.cloudfront.net/medialib/4338/image/p1300x1300/Arctic_wolf_3.webp" },
+        new ImageString() { Image = "https://www.woodlandtrust.org.uk/media/52429/pine-marten-in-scotland-flickr-42464850884-thomas-winstone.jpg" },
+        new ImageString() { Image = "https://images.theconversation.com/files/134652/original/image-20160818-12312-4dyz0u.jpg?ixlib=rb-4.1.0&q=45&auto=format&w=926&fit=clip" },
+        new ImageString() { Image = "https://ultimatekilimanjaro.com/wp-content/uploads/2024/01/cuteanimal01.jpg" },
+        new ImageString() { Image = "https://www.onegreenplanet.org/wp-content/uploads/2023/11/shutterstock_2107337942-scaled-e1700073681407.jpg" }
     };
 
     public Properties()
@@ -172,6 +180,7 @@ public partial class Properties : ContentPage
         {
             properties.Add(new PropertyCard
             {
+                Images = imglist,
                 Price = count.ToString(),
                 PriceInfo = "Price per month",
                 Address = "1616 Oak St, Quezon City",
