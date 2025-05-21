@@ -8,7 +8,9 @@
              xmlns:Views="clr-namespace:MarketScout.Views"
              >
 
-    <Views:PropertyList>
+    <Views:PropertyList
+        x:Name="Property_list"
+        >
 
     </Views:PropertyList>
 </ContentPage>

@@ -229,6 +229,7 @@ public partial class Search : ContentPage
     {
         ((AppShell)App.Current.MainPage).SelectTab(2);
 
+
         // get properties paage
 
         //push search object into a ethod on that page
