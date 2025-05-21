@@ -255,20 +255,3 @@
             />
     </FlexLayout>
 </ContentPage>
-
-
-<!--min price 
-    max price
-    
-    yeild %
-    
-    
-    min beds 
-    max beds
-    
-    Property types (multi select grid)
-    
-    min bath
-    max bath
-    
-    search terms (multi select grid) (Auction, HMO, Student, Land, Etc.)-->
