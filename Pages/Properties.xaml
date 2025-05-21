@@ -40,7 +40,7 @@
             <DataTemplate
                 x:DataType="models:PropertyCard"
                 >
-                <SwipeView>
+                <!--<SwipeView>
                     <SwipeView.LeftItems>
                         <SwipeItems
                             Mode="Execute">
@@ -58,7 +58,7 @@
                                 BackgroundColor="Goldenrod"
                                 />
                         </SwipeItems>
-                    </SwipeView.RightItems>
+                    </SwipeView.RightItems>-->
                     <!--<Frame></Frame>-->
                     <Grid
                         Padding="10"
@@ -210,7 +210,7 @@
                             Text="{Binding DateAddedBy}"
                             />
                     </Grid>
-                </SwipeView>
+                <!--</SwipeView>-->
             </DataTemplate>
         </CollectionView.ItemTemplate>
         <CollectionView.Footer>
