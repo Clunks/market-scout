@@ -10,7 +10,7 @@ namespace MarketScout.Models
 {
     public class PropertyCard
     {
-        public ObservableCollection<ImageString> Images { get; set; } = new ObservableCollection<ImageString>();
+        public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
 
         public string Price { get; set; }
 
