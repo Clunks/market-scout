@@ -5,18 +5,21 @@ namespace MarketScout.Views;
 
 public partial class PropertyList : ContentView
 {
+    ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
+
     public PropertyList()
     {
         InitializeComponent();
     }
 
-    public void LoadProperties(ObservableCollection<PropertyCard> properties)
+    public void LoadProperties(ObservableCollection<PropertyCard> propertiesInput)
 	{
-		Collection_properties.ItemsSource = properties;
+        properties = propertiesInput;
+
+        Collection_properties.ItemsSource = properties;
 	}
 
-    ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
-
+    //REMOVE
     ObservableCollection<string> imglist = new ObservableCollection<string>()
     {
         "https://media.istockphoto.com/id/520091428/photo/bengal-tiger-on-a-tree-wildlife-shot.jpg?s=612x612&w=0&k=20&c=pTTryfTv0LweZztdqNyFjPKpo7Y9tZxlJ3GND3yNlE4=",
@@ -34,19 +37,22 @@ public partial class PropertyList : ContentView
     int count = 0;
     private void FetchNextData(object sender, EventArgs e)
     {
+        Random rand = new Random();
         for (int i = 0; i < 5; i++)
         {
             properties.Add(new PropertyCard
             {
-                Images = imglist,
-                Price = count.ToString(),
-                PriceInfo = "Price per month",
+                Image = imglist[rand.Next(imglist.Count-1)],
                 Address = "1616 Oak St, Quezon City",
                 PropertyType = "Penthouse",
                 StationDist = "0.3 km from nearest station",
                 Description = "Luxurious penthouse with rooftop terrace.",
                 DateAddedBy = "David Red",
-                ContactDetails = "0917-666-7890"
+
+                Price = count.ToString(),
+                Yeild = "5.5%",
+                Rent = "£2,400",
+                Rating = "4.5/5",
             });
             count++;
         }
