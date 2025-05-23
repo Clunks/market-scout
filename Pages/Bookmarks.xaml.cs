@@ -5,12 +5,12 @@ namespace MarketScout.Pages;
 
 public partial class Bookmarks : ContentPage
 {
-    public ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
-
     public Bookmarks()
 	{
 		InitializeComponent();
 
-        Property_list.LoadProperties(properties);
+        //retrieve bookmarked properties from the database
+
+        Property_list.LoadProperties(new ObservableCollection<PropertyCard>());
     }
 }

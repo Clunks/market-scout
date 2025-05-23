@@ -4,7 +4,6 @@
              
              x:Class="MarketScout.Pages.Bookmarks"
              
-             xmlns:Models="clr-namespace:MarketScout.Models"
              xmlns:Views="clr-namespace:MarketScout.Views"
              >
 

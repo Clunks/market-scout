@@ -6,10 +6,5 @@
         {
             InitializeComponent();
         }
-
-        public void SelectTab(int index)
-        {
-            TabBar.CurrentItem = TabBar.Items[1];
-        }
     }
 }

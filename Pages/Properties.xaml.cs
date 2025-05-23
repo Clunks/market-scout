@@ -17,6 +17,7 @@ public partial class Properties : ContentPage, IQueryAttributable
         }
     }
 
+    // TODO: delete this
     public ObservableCollection<PropertyCard> temp()
     {
         ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();

@@ -35,7 +35,5 @@ namespace MarketScout.Models
             this.propertyTypes = new List<string>();
             this.searchTerms = new List<string>();
         }
-
-        // TODO: add method for generating search results based on search params
     }
 }
