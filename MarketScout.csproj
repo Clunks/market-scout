@@ -76,6 +76,9 @@
 	  <MauiXaml Update="Pages\Properties.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Pages\Property.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Pages\Search.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
