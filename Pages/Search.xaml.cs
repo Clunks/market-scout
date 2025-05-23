@@ -2,12 +2,15 @@ using MarketScout.Controls;
 using MarketScout.Dictionaries;
 using MarketScout.Models;
 using Microsoft.Maui.Layouts;
+using System.Collections.ObjectModel;
 using static Microsoft.Maui.Controls.Button;
 
 namespace MarketScout.Pages;
 
 public partial class Search : ContentPage
 {
+    public static SearchParams searchParams { get; set; } = new SearchParams();
+
     public Search()
     {
         InitializeComponent();
@@ -62,24 +65,24 @@ public partial class Search : ContentPage
     private void EditPostcode(object sender, TextChangedEventArgs args)
     {
         // TODO: Validate postcode
-        App.searchParams.postcode = args.NewTextValue;
+        searchParams.postcode = args.NewTextValue;
     }
 
     private void EditPostcodeRange(object sender, EventArgs args)
     {
-        App.searchParams.postcodeRange = PostcodeRangeDict.PostcodeRanges[Picker_postcode_range.SelectedItem.ToString()];
+        searchParams.postcodeRange = PostcodeRangeDict.PostcodeRanges[Picker_postcode_range.SelectedItem.ToString()];
     }
 
     private void EditPriceMin(object sender, EventArgs args)
     {
         if (Picker_price_min.SelectedItem == null || !Picker_price_min.IsFocused) return;
 
-        App.searchParams.priceMin = PriceMinDict.PricesMin[Picker_price_min.SelectedItem.ToString()];
+        searchParams.priceMin = PriceMinDict.PricesMin[Picker_price_min.SelectedItem.ToString()];
 
         object temp = Picker_price_max.SelectedItem;
 
         Picker_price_max.ItemsSource = PriceMaxDict.PricesMax
-            .Where(x => x.Value >= App.searchParams.priceMin || x.Value == -1)
+            .Where(x => x.Value >= searchParams.priceMin || x.Value == -1)
             .Select(x => x.Key)
             .ToList();
 
@@ -90,13 +93,13 @@ public partial class Search : ContentPage
     {
         if (Picker_price_max.SelectedItem == null || !Picker_price_max.IsFocused) return;
 
-        App.searchParams.priceMax = PriceMaxDict.PricesMax[Picker_price_max.SelectedItem.ToString()];
+        searchParams.priceMax = PriceMaxDict.PricesMax[Picker_price_max.SelectedItem.ToString()];
 
         object temp = Picker_price_min.SelectedItem;
 
-        if (App.searchParams.priceMax == -1) Picker_price_min.ItemsSource = PriceMinDict.PricesMin.Select(x => x.Key).ToList();
+        if (searchParams.priceMax == -1) Picker_price_min.ItemsSource = PriceMinDict.PricesMin.Select(x => x.Key).ToList();
         else Picker_price_min.ItemsSource = PriceMinDict.PricesMin
-                .Where(x => x.Value <= App.searchParams.priceMax)
+                .Where(x => x.Value <= searchParams.priceMax)
                 .Select(x => x.Key)
                 .ToList();
 
@@ -105,7 +108,7 @@ public partial class Search : ContentPage
 
     private void EditYieldMin(object sender, EventArgs args)
     {
-        App.searchParams.yieldMin = YieldDict.Yields[Picker_yield_min.SelectedItem.ToString()];
+        searchParams.yieldMin = YieldDict.Yields[Picker_yield_min.SelectedItem.ToString()];
     }
 
     // If min/max is higher or lower than other swap values around?
@@ -113,12 +116,12 @@ public partial class Search : ContentPage
     {
         if (Picker_bedrooms_min.SelectedItem == null || !Picker_bedrooms_min.IsFocused) return;
 
-        App.searchParams.bedroomsMin = BedroomMinDict.BedroomsMin[Picker_bedrooms_min.SelectedItem.ToString()];
+        searchParams.bedroomsMin = BedroomMinDict.BedroomsMin[Picker_bedrooms_min.SelectedItem.ToString()];
 
         object temp = Picker_bedrooms_max.SelectedItem;
 
         Picker_bedrooms_max.ItemsSource = BedroomMaxDict.BedroomsMax
-            .Where(x => x.Value >= App.searchParams.bedroomsMin || x.Value == -1)
+            .Where(x => x.Value >= searchParams.bedroomsMin || x.Value == -1)
             .Select(x => x.Key)
             .ToList();
 
@@ -129,13 +132,13 @@ public partial class Search : ContentPage
     {
         if (Picker_bedrooms_max.SelectedItem == null || !Picker_bedrooms_max.IsFocused) return;
 
-        App.searchParams.bedroomsMax = BedroomMaxDict.BedroomsMax[Picker_bedrooms_max.SelectedItem.ToString()];
+        searchParams.bedroomsMax = BedroomMaxDict.BedroomsMax[Picker_bedrooms_max.SelectedItem.ToString()];
 
         object temp = Picker_bedrooms_min.SelectedItem;
 
-        if (App.searchParams.bedroomsMax == -1) Picker_bedrooms_min.ItemsSource = BedroomMinDict.BedroomsMin.Select(x => x.Key).ToList();
+        if (searchParams.bedroomsMax == -1) Picker_bedrooms_min.ItemsSource = BedroomMinDict.BedroomsMin.Select(x => x.Key).ToList();
         else Picker_bedrooms_min.ItemsSource = BedroomMinDict.BedroomsMin
-                .Where(x => x.Value <= App.searchParams.bedroomsMax)
+                .Where(x => x.Value <= searchParams.bedroomsMax)
                 .Select(x => x.Key)
                 .ToList();
 
@@ -146,12 +149,12 @@ public partial class Search : ContentPage
     {
         if (Picker_bathrooms_min.SelectedItem == null || !Picker_bathrooms_min.IsFocused) return;
 
-        App.searchParams.bathroomsMin = BathroomMinDict.BathroomsMin[Picker_bathrooms_min.SelectedItem.ToString()];
+        searchParams.bathroomsMin = BathroomMinDict.BathroomsMin[Picker_bathrooms_min.SelectedItem.ToString()];
 
         object temp = Picker_bathrooms_max.SelectedItem;
 
         Picker_bathrooms_max.ItemsSource = BathroomMaxDict.BathroomsMax
-            .Where(x => x.Value >= App.searchParams.bathroomsMin || x.Value == -1)
+            .Where(x => x.Value >= searchParams.bathroomsMin || x.Value == -1)
             .Select(x => x.Key)
             .ToList();
 
@@ -162,13 +165,13 @@ public partial class Search : ContentPage
     {
         if (Picker_bathrooms_max.SelectedItem == null || !Picker_bathrooms_max.IsFocused) return;
 
-        App.searchParams.bathroomsMax = BathroomMaxDict.BathroomsMax[Picker_bathrooms_max.SelectedItem.ToString()];
+        searchParams.bathroomsMax = BathroomMaxDict.BathroomsMax[Picker_bathrooms_max.SelectedItem.ToString()];
 
         object temp = Picker_bathrooms_min.SelectedItem;
 
-        if (App.searchParams.bathroomsMax == -1) Picker_bathrooms_min.ItemsSource = BathroomMinDict.BathroomsMin.Select(x => x.Key).ToList();
+        if (searchParams.bathroomsMax == -1) Picker_bathrooms_min.ItemsSource = BathroomMinDict.BathroomsMin.Select(x => x.Key).ToList();
         else Picker_bathrooms_min.ItemsSource = BathroomMinDict.BathroomsMin
-                .Where(x => x.Value <= App.searchParams.bathroomsMax)
+                .Where(x => x.Value <= searchParams.bathroomsMax)
                 .Select(x => x.Key)
                 .ToList();
 
@@ -183,7 +186,7 @@ public partial class Search : ContentPage
 
         if (toggle.Toggled)
         {
-            App.searchParams.propertyTypes.Add(toggle.Text);
+            searchParams.propertyTypes.Add(toggle.Text);
 
             App.Current.Resources.TryGetValue("Secondary", out object colour);
 
@@ -191,7 +194,7 @@ public partial class Search : ContentPage
         }
         else
         {
-            App.searchParams.propertyTypes.Remove(toggle.Text);
+            searchParams.propertyTypes.Remove(toggle.Text);
 
             App.Current.Resources.TryGetValue("Primary", out object colour);
 
@@ -207,7 +210,7 @@ public partial class Search : ContentPage
 
         if (toggle.Toggled)
         {
-            App.searchParams.searchTerms.Add(toggle.Text);
+            searchParams.searchTerms.Add(toggle.Text);
 
             App.Current.Resources.TryGetValue("Secondary", out object colour);
 
@@ -215,7 +218,7 @@ public partial class Search : ContentPage
         }
         else
         {
-            App.searchParams.searchTerms.Remove(toggle.Text);
+            searchParams.searchTerms.Remove(toggle.Text);
 
             App.Current.Resources.TryGetValue("Primary", out object colour);
 
@@ -225,12 +228,7 @@ public partial class Search : ContentPage
 
     private void StartSearch(object sender, EventArgs args)
     {
-        ((AppShell)App.Current.MainPage).SelectTab(2);
-
-
-        // get properties paage
-
-        //push search object into a ethod on that page
+        Shell.Current.GoToAsync("//TabBar/Properties", new ShellNavigationQueryParameters { { nameof(SearchParams), searchParams } });
     }
     #endregion
 }

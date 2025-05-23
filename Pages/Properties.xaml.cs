@@ -3,21 +3,24 @@ using System.Collections.ObjectModel;
 
 namespace MarketScout.Pages;
 
-public partial class Properties : ContentPage
+public partial class Properties : ContentPage, IQueryAttributable
 {
-    public ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
-
-    public Properties()
+    void IQueryAttributable.ApplyQueryAttributes(IDictionary<string, object> query)
     {
-        InitializeComponent();
+        if (query.ContainsKey(nameof(SearchParams)))
+        {
+            SearchParams searchParams = (SearchParams)query[nameof(SearchParams)];
 
-        LoadProperties();
+            //do search async
+
+            Property_list.LoadProperties(temp());
+        }
     }
 
-    public void LoadProperties()
+    public ObservableCollection<PropertyCard> temp()
     {
-        //Property_list.LoadProperties(App.searchParams.searchTerms());        
-        
+        ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
+
         properties.Add(new PropertyCard
         {
             Image = "https://media.istockphoto.com/id/520091428/photo/bengal-tiger-on-a-tree-wildlife-shot.jpg?s=612x612&w=0&k=20&c=pTTryfTv0LweZztdqNyFjPKpo7Y9tZxlJ3GND3yNlE4=",
@@ -158,6 +161,11 @@ public partial class Properties : ContentPage
             Rating = "4.5/5",
         });
 
-        Property_list.LoadProperties(properties);
+        return properties;
+    }
+
+    public Properties()
+    {
+        InitializeComponent();
     }
 }

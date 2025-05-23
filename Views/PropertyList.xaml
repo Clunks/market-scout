@@ -6,14 +6,12 @@
              
              xmlns:Models="clr-namespace:MarketScout.Models"
              >
-
     <CollectionView
     x:Name="Collection_properties"
     RemainingItemsThreshold="5"
     RemainingItemsThresholdReached="FetchNextData"
     ItemSizingStrategy="MeasureFirstItem"
     SelectionMode="Single"
-    SelectionChanged="ViewProperty"
     >
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
@@ -40,22 +38,27 @@
             <DataTemplate
             x:DataType="Models:PropertyCard"
             >
-                <SwipeView>
+                <SwipeView
+                    Threshold="100">
                     <SwipeView.LeftItems>
                         <SwipeItems
-                            Mode="Execute">
+                            Mode="Execute"
+                            SwipeBehaviorOnInvoked="Close">
                             <SwipeItem
                                 Text="Delete"
                                 BackgroundColor="Red"
+                                Invoked="DeleteItem"
                                 />
                         </SwipeItems>
                     </SwipeView.LeftItems>
                     <SwipeView.RightItems>
                         <SwipeItems
-                            Mode="Execute">
+                            Mode="Execute"
+                            SwipeBehaviorOnInvoked="Close">
                             <SwipeItem
                                 Text="Bookmark"
                                 BackgroundColor="Goldenrod"
+                                Invoked="BookmarkItem"
                                 />
                         </SwipeItems>
                     </SwipeView.RightItems>
@@ -65,6 +68,12 @@
                         RowSpacing="5"
                         ColumnSpacing="10"
                         BackgroundColor="{StaticResource Background}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                NumberOfTapsRequired="1"
+                                Tapped="ViewProperty"
+                                />
+                        </Grid.GestureRecognizers>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />

@@ -1,4 +1,5 @@
 using MarketScout.Models;
+using MarketScout.Pages;
 using System.Collections.ObjectModel;
 
 namespace MarketScout.Views;
@@ -37,6 +38,8 @@ public partial class PropertyList : ContentView
     int count = 0;
     private void FetchNextData(object sender, EventArgs e)
     {
+        if (properties.Count == 0) return;
+
         Random rand = new Random();
         for (int i = 0; i < 5; i++)
         {
@@ -58,10 +61,20 @@ public partial class PropertyList : ContentView
         }
     }
 
-    private void ViewProperty(object sender, SelectionChangedEventArgs e)
+    private void ViewProperty(object sender, TappedEventArgs args)
     {
-        Collection_properties.SelectedItem = null;
+        Navigation.PushModalAsync(new Property());
 
-        //pop property page onto stack
+        Collection_properties.SelectedItem = null;
+    }
+
+    private void DeleteItem(object sender, EventArgs e)
+    {
+
+    }
+
+    private void BookmarkItem(object sender, EventArgs e)
+    {
+
     }
 }
