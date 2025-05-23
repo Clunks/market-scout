@@ -1,4 +1,6 @@
-﻿namespace MarketScout
+﻿using MarketScout.Models;
+
+namespace MarketScout
 {
     public partial class App : Application
     {

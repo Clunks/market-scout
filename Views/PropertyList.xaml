@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="MarketScout.Views.PropertyList"
+             
+             xmlns:Models="clr-namespace:MarketScout.Models"
+             >
+    <CollectionView
+    x:Name="Collection_properties"
+    RemainingItemsThreshold="5"
+    RemainingItemsThresholdReached="FetchNextData"
+    ItemSizingStrategy="MeasureFirstItem"
+    SelectionMode="Single"
+    >
+        <CollectionView.ItemsLayout>
+            <LinearItemsLayout
+            Orientation="Vertical"
+            ItemSpacing="0"
+            SnapPointsType="Mandatory"
+            SnapPointsAlignment="Start"
+            />
+        </CollectionView.ItemsLayout>
+        <CollectionView.EmptyView>
+            <ContentView>
+                <!--add empty view / loading template-->
+            </ContentView>
+        </CollectionView.EmptyView>
+        <CollectionView.Header>
+            <Label
+            Text="Properties"
+            HorizontalOptions="Center"
+            VerticalOptions="Start"
+            />
+            <!--sort options price asc desc etc-->
+        </CollectionView.Header>
+        <CollectionView.ItemTemplate>
+            <DataTemplate
+            x:DataType="Models:PropertyCard"
+            >
+                <SwipeView
+                    Threshold="100">
+                    <SwipeView.LeftItems>
+                        <SwipeItems
+                            Mode="Execute"
+                            SwipeBehaviorOnInvoked="Close">
+                            <SwipeItem
+                                Text="Delete"
+                                BackgroundColor="Red"
+                                Invoked="DeleteItem"
+                                />
+                        </SwipeItems>
+                    </SwipeView.LeftItems>
+                    <SwipeView.RightItems>
+                        <SwipeItems
+                            Mode="Execute"
+                            SwipeBehaviorOnInvoked="Close">
+                            <SwipeItem
+                                Text="Bookmark"
+                                BackgroundColor="Goldenrod"
+                                Invoked="BookmarkItem"
+                                />
+                        </SwipeItems>
+                    </SwipeView.RightItems>
+                    <!--<Frame></Frame>-->
+                    <Grid
+                        Padding="10"
+                        RowSpacing="5"
+                        ColumnSpacing="10"
+                        BackgroundColor="{StaticResource Background}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                NumberOfTapsRequired="1"
+                                Tapped="ViewProperty"
+                                />
+                        </Grid.GestureRecognizers>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="2.5*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="1.5*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Image
+                            x:Name="Image"
+                        
+                            Grid.Column="0"
+                            Grid.Row="0"
+                    
+                            Grid.ColumnSpan="2"
+                            Grid.RowSpan="5"
+                            
+                            Source="{Binding Image}"
+                            Aspect="AspectFill"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="0"
+                    
+                            Grid.ColumnSpan="2"
+                            
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="11"
+                            LineBreakMode="WordWrap"
+                    
+                            Text="{Binding Address}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="1"
+                            
+                            Grid.ColumnSpan="2"
+                            
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="11"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding PropertyType}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="2"
+                            
+                            Grid.ColumnSpan="2"
+                    
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="11"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding StationDist}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="3"
+                            
+                            Grid.ColumnSpan="2"
+                    
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="10"
+                            LineBreakMode="TailTruncation"
+                            MaxLines="3"
+                    
+                            Text="{Binding Description}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="4"
+                    
+                            Grid.ColumnSpan="2"
+                            
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="10"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding DateAddedBy}"
+                            />
+                        <Label
+                            Grid.Column="0"
+                            Grid.Row="5"
+
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Price}"
+                            />
+                        <Label
+                            Grid.Column="1"
+                            Grid.Row="5"
+
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="15"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Yeild}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="5"
+
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="15"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Rent}"
+                            />
+                        <Label
+                            Grid.Column="3"
+                            Grid.Row="5"
+
+                            HorizontalTextAlignment="Start"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="None"
+                            FontSize="15"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Rating}"
+                            />
+                    </Grid>
+                </SwipeView>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+        <CollectionView.Footer>
+            <Label
+            Text="End of properties"
+            HorizontalOptions="Center"
+            VerticalOptions="End"
+            />
+        </CollectionView.Footer>
+    </CollectionView>
+</ContentView>

@@ -4,8 +4,10 @@
              
              x:Class="MarketScout.Pages.Search"
              
-             xmlns:models="clr-namespace:MarketScout.Models"
-             x:DataType="models:SearchPage"
+             xmlns:Models="clr-namespace:MarketScout.Models"
+             x:DataType="Models:SearchPage"
+             
+             BindingContextChanged="UpdateBinding"
              >
 
     <FlexLayout
@@ -253,20 +255,3 @@
             />
     </FlexLayout>
 </ContentPage>
-
-
-<!--min price 
-    max price
-    
-    yeild %
-    
-    
-    min beds 
-    max beds
-    
-    Property types (multi select grid)
-    
-    min bath
-    max bath
-    
-    search terms (multi select grid) (Auction, HMO, Student, Land, Etc.)-->

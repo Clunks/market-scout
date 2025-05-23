@@ -10,11 +10,9 @@ namespace MarketScout.Models
 {
     public class PropertyCard
     {
-        public ObservableCollection<ImageString> Images { get; set; } = new ObservableCollection<ImageString>();
+        //public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
 
-        public string Price { get; set; }
-
-        public string PriceInfo { get; set; }
+        public string Image { get; set; }
 
         public string Address { get; set; }
 
@@ -26,6 +24,16 @@ namespace MarketScout.Models
 
         public string DateAddedBy { get; set; }
 
-        public string ContactDetails { get; set; }
+        //public string ContactDetails { get; set; }
+        
+        public string Price { get; set; }
+
+        public string Yeild { get; set; }
+
+        public string Rent { get; set; }
+
+        public string Rating { get; set; }
+
+        //public string PriceInfo { get; set; }
     }
 }
