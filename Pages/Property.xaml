@@ -1,12 +1,420 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
              x:Class="MarketScout.Pages.Property"
-             Title="Property">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             
+             xmlns:Models="clr-namespace:MarketScout.Models"
+             x:DataType="Models:PropertyDetails"
+             >
+    
+    <!--
+    image carousel
+    list price - postcode average sale (last 6 months) - area average sale (last 6 months)
+    sales discount - 1-(listprice/average sale))*100
+    postcode average rent/month - area average rent/month
+    rent yeild - ((rent*12)/list price)*100
+    
+    property type
+    bedrooms
+    bathrooms
+    
+    epc rating (energy)
+    
+    house size (sq meters)
+    
+    plot size
+    
+    average sales price per house size
+    averae sales price per plot size
+    
+    if property sales price to house/plot raio is beetter than post code or area average, highlight on listing
+    
+    
+    our score
+    -->
+    <ScrollView>
+        <FlexLayout
+            Direction="Column"
+            AlignItems="Stretch"
+            Wrap="NoWrap"
+            >
+            <CarouselView
+                FlexLayout.Grow="4"
+
+                ItemsSource="{Binding Images}"
+            
+                PeekAreaInsets="50"
+                >
+                <CarouselView.ItemsLayout>
+                    <LinearItemsLayout
+                        Orientation="Horizontal"
+                        ItemSpacing="0"
+                        SnapPointsType="Mandatory"
+                        SnapPointsAlignment="Center"
+                        />
+                </CarouselView.ItemsLayout>
+                <CarouselView.EmptyView>
+                    <ContentView>
+                        <!--add empty view / loading template-->
+                    </ContentView>
+                </CarouselView.EmptyView>
+                <CarouselView.ItemTemplate>
+                    <DataTemplate>
+                        <Image
+                        Source="{Binding .}"
+
+                        Aspect="AspectFit"
+                        />
+                    </DataTemplate>
+                </CarouselView.ItemTemplate>
+            </CarouselView>
+            <IndicatorView
+                FlexLayout.Grow="1"
+                />
+            <Label
+                FlexLayout.Grow="1"
+                Margin="5"
+                HorizontalTextAlignment="Start"
+                VerticalTextAlignment="Center"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="20"
+                LineBreakMode="NoWrap"
+                Text="{Binding Address}"
+                />
+            <Label
+                FlexLayout.Grow="1"
+                Margin="5"
+                HorizontalTextAlignment="Start"
+                VerticalTextAlignment="Center"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                LineBreakMode="NoWrap"
+                Text="{Binding ListPriceStr}"
+                />
+            <FlexLayout
+                FlexLayout.Grow="1"
+                Direction="Row"
+                JustifyContent="SpaceEvenly"
+                AlignItems="Stretch"
+                AlignContent="Stretch"
+                Wrap="NoWrap"
+                Margin="5"
+                >
+                <Label
+                    FlexLayout.Grow="0.5"
+                    Margin="5"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding PostcodeSalesAverageStr}"
+                    />
+                <Label
+                    FlexLayout.Grow="0.5"
+                    Margin="5"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding SalesDiscountStr}"
+                    />
+            </FlexLayout>
+            <FlexLayout
+                FlexLayout.Grow="1"
+                Direction="Row"
+                JustifyContent="SpaceEvenly"
+                AlignItems="Stretch"
+                AlignContent="Stretch"
+                Wrap="NoWrap"
+                Margin="5"
+                >
+                <Label
+                    FlexLayout.Grow="0.5"
+                    Margin="5"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding PostcodeRentAverageStr}"
+                    />
+                <Label
+                    FlexLayout.Grow="0.5"
+                    Margin="5"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding ExpectedYeildStr}"
+                    />
+            </FlexLayout>
+            <Grid
+                FlexLayout.Grow="0.5"
+                RowSpacing="5"
+                ColumnSpacing="10"
+                >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Property Type"
+                    />
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding PropertyType}"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Bedrooms"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Bedrooms}"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Bathrooms"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Bathrooms}"
+                    />
+                <Label
+                    Grid.Column="3"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Size"
+                    />
+                <Label
+                    Grid.Column="3"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding SizeStr}"
+                    />
+                <Label
+                    Grid.Column="4"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Tenure"
+                />
+                <Label
+                    Grid.Column="4"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Tenure}"
+                />
+            </Grid>
+            <!--key features-->
+            <Label
+                x:Name="Label_description"
+                FlexLayout.Grow="1"
+                Margin="5"
+                HorizontalTextAlignment="Start"
+                VerticalTextAlignment="Center"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                LineBreakMode="WordWrap"
+                MaxLines="5"
+                Text="{Binding Description}"
+                />
+            <Button
+                FlexLayout.Grow="1"
+                Margin="5"
+                Text="show more - expands label lines to fill"
+                VerticalOptions="Center"
+                Clicked="ShowMoreDescription"
+                />
+            <Grid
+                FlexLayout.Grow="0.5"
+                RowSpacing="5"
+                ColumnSpacing="10"
+                >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Council Tax"
+                    />
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding CouncilTaxBand}"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Parking"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Parking}"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Garden"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Garden}"
+                    />
+                <Label
+                    Grid.Column="3"
+                    Grid.Row="0"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="Accessibility"
+                    />
+                <Label
+                    Grid.Column="3"
+                    Grid.Row="1"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                    Text="{Binding Accessibility}"
+                    />
+            </Grid>
+            <!--mapp plugin-->
+            <!--epc rating-->
+            <!--our score-->
+            <!--plot size-->
+            <!--house size-->
+        </FlexLayout>
+    </ScrollView>
 </ContentPage>

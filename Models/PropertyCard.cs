@@ -10,9 +10,7 @@ namespace MarketScout.Models
 {
     public class PropertyCard
     {
-        //public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
-
-        public string Image { get; set; }
+        public string HeaderImage { get; set; }
 
         public string Address { get; set; }
 
@@ -22,18 +20,44 @@ namespace MarketScout.Models
 
         public string Description { get; set; }
 
-        public string DateAddedBy { get; set; }
-
-        //public string ContactDetails { get; set; }
+        public string DateAdded { get; set; }
         
-        public string Price { get; set; }
+        public int ListPrice { get; set; }
 
-        public string Yeild { get; set; }
+        public string ListPriceStr
+        {
+            get
+            {
+                return ListPrice.ToString("C0", new CultureInfo("en-GB"));
+            }    
+        }
 
-        public string Rent { get; set; }
+        public decimal ExpectedYeild 
+        {
+            get
+            {
+                return ((decimal)(PostcodeRentAverage * 12) / ListPrice);
+            }
+        }
 
-        public string Rating { get; set; }
+        public string ExpectedYeildStr
+        {
+            get
+            {
+                return ExpectedYeild.ToString("P1", new CultureInfo("en-GB"));
+            }
+        }
 
-        //public string PriceInfo { get; set; }
+        public int PostcodeRentAverage { get; set; }
+
+        public string PostcodeRentAverageStr
+         {
+            get
+            {
+                return PostcodeRentAverage.ToString("C0", new CultureInfo("en-GB"));
+            }
+        }
+
+        public string Score { get; set; }
     }
 }

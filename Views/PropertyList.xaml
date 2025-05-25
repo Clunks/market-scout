@@ -74,6 +74,12 @@
                                 Tapped="ViewProperty"
                                 />
                         </Grid.GestureRecognizers>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="*" />
                             <RowDefinition Height="*" />
@@ -82,12 +88,6 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="1.5*" />
                         </Grid.RowDefinitions>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="*" />
-                        </Grid.ColumnDefinitions>
                         <Image
                             x:Name="Image"
                         
@@ -97,7 +97,7 @@
                             Grid.ColumnSpan="2"
                             Grid.RowSpan="5"
                             
-                            Source="{Binding Image}"
+                            Source="{Binding HeaderImage}"
                             Aspect="AspectFill"
                             />
                         <Label
@@ -174,7 +174,7 @@
                             FontSize="10"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding DateAddedBy}"
+                            Text="{Binding DateAdded}"
                             />
                         <Label
                             Grid.Column="0"
@@ -187,7 +187,7 @@
                             FontAttributes="Bold"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding Price}"
+                            Text="{Binding ListPriceStr}"
                             />
                         <Label
                             Grid.Column="1"
@@ -200,7 +200,7 @@
                             FontSize="15"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding Yeild}"
+                            Text="{Binding ExpectedYeildStr}"
                             />
                         <Label
                             Grid.Column="2"
@@ -213,7 +213,7 @@
                             FontSize="15"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding Rent}"
+                            Text="{Binding PostcodeRentAverageStr}"
                             />
                         <Label
                             Grid.Column="3"
@@ -226,7 +226,7 @@
                             FontSize="15"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding Rating}"
+                            Text="{Binding Score}"
                             />
                     </Grid>
                 </SwipeView>
