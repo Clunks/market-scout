@@ -9,6 +9,8 @@
 
     <Views:PropertyList
         x:Name="Property_list"
+        
+        BackgroundColor="{StaticResource Background}"
         >
         
     </Views:PropertyList>

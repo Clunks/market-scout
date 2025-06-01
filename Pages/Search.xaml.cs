@@ -11,8 +11,18 @@ public partial class Search : ContentPage
 {
     public static SearchParams searchParams { get; set; } = new SearchParams();
 
+    public Color PrimaryColour { get; set; }
+
+    public Color PrimaryLightColour { get; set; }
+
     public Search()
     {
+        App.Current.Resources.TryGetValue("Primary", out object primary);
+        PrimaryColour = (Color)primary;
+
+        App.Current.Resources.TryGetValue("PrimaryLight", out object primaryLight);
+        PrimaryLightColour = (Color)primaryLight;
+
         InitializeComponent();
 
         BindingContext = new SearchPage();
@@ -35,7 +45,7 @@ public partial class Search : ContentPage
         {
             toggle.Clicked += async (s, e) => SelectPropertyType(s, e);
 
-            FlexLayout.SetBasis(toggle, new FlexBasis(0.25f, true));
+            FlexLayout.SetBasis(toggle, new FlexBasis(0.33f, true));
 
             Flex_property_type.Add(toggle);
         }
@@ -188,17 +198,13 @@ public partial class Search : ContentPage
         {
             searchParams.propertyTypes.Add(toggle.Text);
 
-            App.Current.Resources.TryGetValue("Secondary", out object colour);
-
-            toggle.BackgroundColor = (Color)colour;
+            toggle.BackgroundColor = PrimaryLightColour;
         }
         else
         {
             searchParams.propertyTypes.Remove(toggle.Text);
 
-            App.Current.Resources.TryGetValue("Primary", out object colour);
-
-            toggle.BackgroundColor = (Color)colour;
+            toggle.BackgroundColor = PrimaryColour;
         }
     }
 
@@ -212,17 +218,13 @@ public partial class Search : ContentPage
         {
             searchParams.searchTerms.Add(toggle.Text);
 
-            App.Current.Resources.TryGetValue("Secondary", out object colour);
-
-            toggle.BackgroundColor = (Color)colour;
+            toggle.BackgroundColor = PrimaryLightColour;
         }
         else
         {
             searchParams.searchTerms.Remove(toggle.Text);
 
-            App.Current.Resources.TryGetValue("Primary", out object colour);
-
-            toggle.BackgroundColor = (Color)colour;
+            toggle.BackgroundColor = PrimaryColour;
         }
     }
 

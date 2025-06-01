@@ -16,7 +16,7 @@ namespace MarketScout.Dictionaries
             "Flat",
             "Bungalow",
             "Land",
-            "Park home"
+            //"Park home"
         };
     }
 }

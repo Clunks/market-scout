@@ -5,7 +5,7 @@
              x:Class="MarketScout.Pages.Property"
              
              xmlns:Models="clr-namespace:MarketScout.Models"
-             x:DataType="Models:PropertyDetails"
+             x:DataType="Models:PropertyCard"
              >
     
     <!--
@@ -34,22 +34,24 @@
     our score
     -->
     <ScrollView>
-        <FlexLayout
-            Direction="Column"
-            AlignItems="Stretch"
-            Wrap="NoWrap"
+        <StackLayout
+            Orientation="Vertical"
+            Spacing="5"
+            Padding="10"
+            
+            BackgroundColor="{StaticResource Background}"
             >
             <CarouselView
-                FlexLayout.Grow="4"
-
+                x:Name="Carousel_images"
                 ItemsSource="{Binding Images}"
-            
-                PeekAreaInsets="50"
+                
+                IndicatorView="Indicator"
+
+                BackgroundColor="{StaticResource Background}"
                 >
                 <CarouselView.ItemsLayout>
                     <LinearItemsLayout
                         Orientation="Horizontal"
-                        ItemSpacing="0"
                         SnapPointsType="Mandatory"
                         SnapPointsAlignment="Center"
                         />
@@ -61,107 +63,153 @@
                 </CarouselView.EmptyView>
                 <CarouselView.ItemTemplate>
                     <DataTemplate>
-                        <Image
-                        Source="{Binding .}"
+                        <ImageButton
+                            Source="{Binding .}"
 
-                        Aspect="AspectFit"
+                            HeightRequest="250"
+                            Aspect="AspectFill"
+                            
+                            Clicked="Enlargeimage"
+                            
+                            BackgroundColor="{StaticResource Background}"
                         />
                     </DataTemplate>
                 </CarouselView.ItemTemplate>
             </CarouselView>
             <IndicatorView
-                FlexLayout.Grow="1"
+                x:Name="Indicator"
+
+                Margin="5"
+                
+                HorizontalOptions="Center"
+                
+                BackgroundColor="{StaticResource Background}"
+                IndicatorColor="{StaticResource Midground}"
+                SelectedIndicatorColor="{StaticResource Primary}"
                 />
             <Label
                 FlexLayout.Grow="1"
+                
                 Margin="5"
-                HorizontalTextAlignment="Start"
-                VerticalTextAlignment="Center"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="20"
-                LineBreakMode="NoWrap"
-                Text="{Binding Address}"
-                />
-            <Label
-                FlexLayout.Grow="1"
-                Margin="5"
+                
                 HorizontalTextAlignment="Start"
                 VerticalTextAlignment="Center"
                 FontAutoScalingEnabled="True"
                 FontAttributes="Bold"
                 FontSize="15"
                 LineBreakMode="NoWrap"
-                Text="{Binding ListPriceStr}"
+                
+                Text="{Binding Address}"
+                
+                BackgroundColor="{StaticResource Background}"
+                TextColor="{StaticResource Foreground}"
+                />
+            <Label
+                FlexLayout.Grow="1"
+                
+                Margin="5"
+                
+                HorizontalTextAlignment="Start"
+                VerticalTextAlignment="Center"
+                FontAutoScalingEnabled="True"
+                FontAttributes="Bold"
+                FontSize="15"
+                LineBreakMode="NoWrap"
+                
+                Text="{Binding ListPrice, StringFormat='List Price: {0:C0}'}"
+                
+                BackgroundColor="{StaticResource Background}"
+                TextColor="{StaticResource Foreground}"
                 />
             <FlexLayout
-                FlexLayout.Grow="1"
+                Margin="5"
+                
                 Direction="Row"
                 JustifyContent="SpaceEvenly"
                 AlignItems="Stretch"
                 AlignContent="Stretch"
                 Wrap="NoWrap"
-                Margin="5"
+
+                BackgroundColor="{StaticResource Background}"
                 >
                 <Label
-                    FlexLayout.Grow="0.5"
-                    Margin="5"
+                    FlexLayout.Grow="1"
+
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
-                    Text="{Binding PostcodeSalesAverageStr}"
+                    
+                    Text="{Binding PostcodeAverageSale6, StringFormat='Average Sale: {0:C0}'}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
-                    FlexLayout.Grow="0.5"
-                    Margin="5"
+                    FlexLayout.Grow="1"
+                    
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
-                    Text="{Binding SalesDiscountStr}"
+                    
+                    Text="{Binding SalesDiscount, StringFormat='Discount: {0:P1}'}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
             </FlexLayout>
             <FlexLayout
-                FlexLayout.Grow="1"
+                Margin="5"
+                
                 Direction="Row"
                 JustifyContent="SpaceEvenly"
                 AlignItems="Stretch"
                 AlignContent="Stretch"
                 Wrap="NoWrap"
-                Margin="5"
+                
+                BackgroundColor="{StaticResource Background}"
                 >
                 <Label
-                    FlexLayout.Grow="0.5"
-                    Margin="5"
+                    FlexLayout.Grow="1"
+                    
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
-                    Text="{Binding PostcodeRentAverageStr}"
+                    
+                    Text="{Binding PostcodeAverageRent6, StringFormat='Average Rent: {0:C0}'}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
-                    FlexLayout.Grow="0.5"
-                    Margin="5"
+                    FlexLayout.Grow="1"
+                    
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
-                    Text="{Binding ExpectedYeildStr}"
+                    
+                    Text="{Binding ExpectedYeild, StringFormat='Expected Yeild: {0:P1}'}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
             </FlexLayout>
             <Grid
-                FlexLayout.Grow="0.5"
                 RowSpacing="5"
                 ColumnSpacing="10"
+                
+                BackgroundColor="{StaticResource Background}"
                 >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -177,119 +225,190 @@
                 <Label
                     Grid.Column="0"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Property Type"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding PropertyType}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
                     Grid.Row="0"
+                    
+                    Margin="5"
+                    
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Bedrooms"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
                     Grid.Row="1"
+                    
+                    Margin="5"
+                    
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Bedrooms}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Bathrooms"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Bathrooms}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Size"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
-                    Text="{Binding SizeStr}"
+                    
+                    Text="{Binding Size, StringFormat='{0} Sqmt'}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="4"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Tenure"
-                />
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
                 <Label
                     Grid.Column="4"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Tenure}"
-                />
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
             </Grid>
             <!--key features-->
             <Label
                 x:Name="Label_description"
-                FlexLayout.Grow="1"
+                
                 Margin="5"
+                
                 HorizontalTextAlignment="Start"
                 VerticalTextAlignment="Center"
                 FontAutoScalingEnabled="True"
@@ -297,19 +416,31 @@
                 FontSize="15"
                 LineBreakMode="WordWrap"
                 MaxLines="5"
+                
                 Text="{Binding Description}"
+                
+                BackgroundColor="{StaticResource Background}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Button
-                FlexLayout.Grow="1"
+                x:Name="Button_show_more"
                 Margin="5"
-                Text="show more - expands label lines to fill"
+                
+                Text="Show More"
                 VerticalOptions="Center"
                 Clicked="ShowMoreDescription"
+                
+                BorderWidth="5"
+                
+                BackgroundColor="{StaticResource Primary}"
+                BorderColor="{StaticResource PrimaryDark}"
+                TextColor="{StaticResource White}"
                 />
             <Grid
-                FlexLayout.Grow="0.5"
                 RowSpacing="5"
                 ColumnSpacing="10"
+                
+                BackgroundColor="{StaticResource Background}"
                 >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -324,97 +455,153 @@
                 <Label
                     Grid.Column="0"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Council Tax"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding CouncilTaxBand}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
                     Grid.Row="0"
+                    
+                    Margin="5"
+                    
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Parking"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
                     Grid.Row="1"
+                    
+                    Margin="5"
+                    
                     HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Parking}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Garden"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Garden}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
                     Grid.Row="0"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="Accessibility"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
                     Grid.Row="1"
-                    HorizontalTextAlignment="Start"
+                    
+                    Margin="5"
+                    
+                    HorizontalTextAlignment="Center"
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
                     FontSize="15"
                     LineBreakMode="NoWrap"
+                    
                     Text="{Binding Accessibility}"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
                     />
             </Grid>
-            <!--mapp plugin-->
+            <!--map plugin-->
             <!--epc rating-->
             <!--our score-->
             <!--plot size-->
             <!--house size-->
-        </FlexLayout>
+        </StackLayout>
     </ScrollView>
 </ContentPage>

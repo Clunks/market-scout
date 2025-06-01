@@ -34,8 +34,23 @@ namespace MarketScout.Models
 
         public List<Toggle> SearchTerms { get; set; } = new List<Toggle>();
 
+        public Color PrimaryColour { get; set; }
+
+        public Color PrimaryDarkColour { get; set; }
+
+        public Color ForegroundColour { get; set; }
+
         public SearchPage() 
         {
+            App.Current.Resources.TryGetValue("Primary", out object primary);
+            PrimaryColour = (Color)primary;
+
+            App.Current.Resources.TryGetValue("PrimaryDark", out object primaryDark);
+            PrimaryDarkColour = (Color)primaryDark;
+
+            App.Current.Resources.TryGetValue("Foreground", out object foreground);
+            ForegroundColour = (Color)foreground;
+
             // Postcode
             PostcodeRanges = PostcodeRangeDict.PostcodeRanges.Select(x => x.Key).ToList();
 
@@ -79,6 +94,12 @@ namespace MarketScout.Models
                     ImageSource = ImageSource.FromFile($"{propertyType.ToLower().Substring(0, 3)}48.png"),
 
                     ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
+
+                    BorderWidth = 5,
+
+                    BackgroundColor = PrimaryColour,
+                    BorderColor = PrimaryDarkColour,
+                    TextColor = ForegroundColour
                 });
             }
         }
@@ -100,6 +121,12 @@ namespace MarketScout.Models
                     ImageSource = ImageSource.FromFile($"{searchTerm.ToLower().Substring(0, 3)}48.png"),
 
                     ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
+
+                    BorderWidth = 5,
+
+                    BackgroundColor = PrimaryColour,
+                    BorderColor = PrimaryDarkColour,
+                    TextColor = ForegroundColour
                 });
             }
         }

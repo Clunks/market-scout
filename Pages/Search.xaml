@@ -14,18 +14,23 @@
         Direction="Column"
         AlignItems="Stretch"
         Wrap="NoWrap"
+        
+        BackgroundColor="{StaticResource Background}"
         >
-        <FlexLayout
+        <Grid
             FlexLayout.Grow="1"
+
             
-            Direction="Row"
-            AlignItems="Stretch"
-            Wrap="NoWrap"
+            BackgroundColor="{StaticResource Background}"
             >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
             <Entry
-                x:Name="Entry_postcode"
+                Grid.Column="0"
                 
-                FlexLayout.Grow="3"
+                x:Name="Entry_postcode"
                 
                 Margin="5"
                 
@@ -39,11 +44,15 @@
                 Focused="PostcodeFocused"
                 Unfocused="PostcodeUnfocused"
                 TextChanged="EditPostcode"
+                
+                BackgroundColor="{StaticResource Background}"
+                PlaceholderColor="{StaticResource Midground}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
-                x:Name="Picker_postcode_range"
+                Grid.Column="1"
                 
-                FlexLayout.Grow="2"
+                x:Name="Picker_postcode_range"
                 
                 Margin="5"
                 
@@ -56,14 +65,19 @@
                 ItemsSource="{Binding PostcodeRanges}"
                 
                 SelectedIndexChanged="EditPostcodeRange"
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
-        </FlexLayout>
+        </Grid>
         <FlexLayout
             FlexLayout.Grow="1"
             
             Direction="Row"
             AlignItems="Stretch"
             Wrap="NoWrap"
+            
+            BackgroundColor="{StaticResource Background}"
             >
             <Picker
                 x:Name="Picker_price_min"
@@ -81,6 +95,10 @@
                 ItemsSource="{Binding PricesMin}"
                 
                 SelectedIndexChanged="EditPriceMin"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_price_max"
@@ -98,6 +116,10 @@
                 ItemsSource="{Binding PricesMax}"
                 
                 SelectedIndexChanged="EditPriceMax"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_yield_min"
@@ -115,6 +137,10 @@
                 ItemsSource="{Binding Yields}"
                 
                 SelectedIndexChanged="EditYieldMin"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
         </FlexLayout>
         <FlexLayout
@@ -123,6 +149,8 @@
             Direction="Row"
             AlignItems="Stretch"
             Wrap="NoWrap"
+            
+            BackgroundColor="{StaticResource Background}"
             >
             <Picker
                 x:Name="Picker_bedrooms_min"
@@ -140,6 +168,10 @@
                 ItemsSource ="{Binding BedroomsMin}"
                 
                 SelectedIndexChanged="EditBedroomMin"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bedrooms_max"
@@ -157,6 +189,10 @@
                 ItemsSource ="{Binding BedroomsMax}"
                 
                 SelectedIndexChanged="EditBedroomMax"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bathrooms_min"
@@ -174,6 +210,10 @@
                 ItemsSource="{Binding BathroomsMin}"
                 
                 SelectedIndexChanged="EditBathroomMin"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bathrooms_max"
@@ -191,6 +231,10 @@
                 ItemsSource="{Binding BathroomsMax}"
                 
                 SelectedIndexChanged="EditBathroomMax"
+                
+                BackgroundColor="{StaticResource Background}"
+                TitleColor="{StaticResource Primary}"
+                TextColor="{StaticResource Foreground}"
                 />
         </FlexLayout>
         <Label
@@ -204,8 +248,11 @@
             FontAttributes="Bold"
             FontSize="15"
             LineBreakMode="NoWrap"
-                        
+
             Text="Property types:"
+            
+            BackgroundColor="{StaticResource Background}"
+            TextColor="{StaticResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_property_type"
@@ -216,7 +263,9 @@
             AlignItems="Stretch"
             AlignContent="Stretch"
             Wrap="Wrap"
-        />
+            
+            BackgroundColor="{StaticResource Background}"
+            />
         <Label
             FlexLayout.Grow="0.5"
             
@@ -230,6 +279,9 @@
             LineBreakMode="NoWrap"
             
             Text="Property search terms:"
+            
+            BackgroundColor="{StaticResource Background}"
+            TextColor="{StaticResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_search_terms"
@@ -240,6 +292,8 @@
             AlignItems="Stretch"
             AlignContent="Stretch"
             Wrap="Wrap"
+            
+            BackgroundColor="{StaticResource Background}"
             />
         <Button
             FlexLayout.Grow="1"
@@ -252,6 +306,12 @@
             Text="Search"
             
             Clicked="StartSearch"
+            
+            BorderWidth="5"
+            
+            BackgroundColor="{StaticResource Primary}"
+            BorderColor="{StaticResource PrimaryDark}"
+            TextColor="{StaticResource Foreground}"
             />
     </FlexLayout>
 </ContentPage>

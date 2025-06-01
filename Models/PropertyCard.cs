@@ -10,54 +10,76 @@ namespace MarketScout.Models
 {
     public class PropertyCard
     {
-        public string HeaderImage { get; set; }
+        // Images
+        public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
 
+        // 
         public string Address { get; set; }
 
         public string PropertyType { get; set; }
 
-        public string StationDist { get; set; }
+        public decimal StationDist { get; set; }
 
         public string Description { get; set; }
 
         public string DateAdded { get; set; }
-        
+
+        // Property Details
+        public int Bedrooms { get; set; }
+
+        public int Bathrooms { get; set; }
+
+        public int Size { get; set; }
+
+        public string Tenure { get; set; } //freehold etc
+
+        public string CouncilTaxBand { get; set; }
+
+        public string Parking { get; set; }
+
+        public string Garden { get; set; }
+
+        public string Accessibility { get; set; }
+
+        // Price
         public int ListPrice { get; set; }
 
-        public string ListPriceStr
+        public int PostcodeAverageSale6 { get; set; }
+
+        public int PostcodeAverageSale12 { get; set; }
+
+        public int PostcodeAverageSale24 { get; set; }
+
+        public decimal SalesDiscount
         {
             get
             {
-                return ListPrice.ToString("C0", new CultureInfo("en-GB"));
-            }    
+                return 1 - Math.Round((decimal)ListPrice / PostcodeAverageSale6, 3);
+            }
         }
+
+        // Rent
+        public int PostcodeAverageRent6 { get; set; }
+
+        public int PostcodeAverageRent12 { get; set; }
+
+        public int PostcodeAverageRent24 { get; set; }
 
         public decimal ExpectedYeild 
         {
             get
             {
-                return ((decimal)(PostcodeRentAverage * 12) / ListPrice);
+                return Math.Round(PostcodeAverageRent6 * 12m / ListPrice, 3);
             }
         }
 
-        public string ExpectedYeildStr
+        // Score
+        public int Score
         {
             get
             {
-                return ExpectedYeild.ToString("P1", new CultureInfo("en-GB"));
+                return (int)Math.Round((ExpectedYeild * 1000) + ((Math.Round((decimal)PostcodeAverageSale6 / PostcodeAverageSale24, 3) - 1) * 100) + ((Math.Round((decimal)PostcodeAverageRent6 / PostcodeAverageRent24, 3) - 1) * 100) + (SalesDiscount * 100));
             }
         }
-
-        public int PostcodeRentAverage { get; set; }
-
-        public string PostcodeRentAverageStr
-         {
-            get
-            {
-                return PostcodeRentAverage.ToString("C0", new CultureInfo("en-GB"));
-            }
-        }
-
-        public string Score { get; set; }
     }
 }

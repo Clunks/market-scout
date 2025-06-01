@@ -7,12 +7,14 @@
              xmlns:Models="clr-namespace:MarketScout.Models"
              >
     <CollectionView
-    x:Name="Collection_properties"
-    RemainingItemsThreshold="5"
-    RemainingItemsThresholdReached="FetchNextData"
-    ItemSizingStrategy="MeasureFirstItem"
-    SelectionMode="Single"
-    >
+        x:Name="Collection_properties"
+        RemainingItemsThreshold="5"
+        RemainingItemsThresholdReached="FetchNextData"
+        ItemSizingStrategy="MeasureFirstItem"
+        SelectionMode="Single"
+        
+        BackgroundColor="{StaticResource Background}"
+        >
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
             Orientation="Vertical"
@@ -28,10 +30,13 @@
         </CollectionView.EmptyView>
         <CollectionView.Header>
             <Label
-            Text="Properties"
-            HorizontalOptions="Center"
-            VerticalOptions="Start"
-            />
+                Text="Properties"
+                HorizontalOptions="Center"
+                VerticalOptions="Start"
+                
+                BackgroundColor="{StaticResource Background}"
+                TextColor="{StaticResource Foreground}"
+                />
             <!--sort options price asc desc etc-->
         </CollectionView.Header>
         <CollectionView.ItemTemplate>
@@ -39,13 +44,17 @@
             x:DataType="Models:PropertyCard"
             >
                 <SwipeView
-                    Threshold="100">
+                    Threshold="100"
+                    
+                    BackgroundColor="{StaticResource Background}"
+                    >
                     <SwipeView.LeftItems>
                         <SwipeItems
                             Mode="Execute"
                             SwipeBehaviorOnInvoked="Close">
                             <SwipeItem
                                 Text="Delete"
+                                IconImageSource="recycle_bin.png"
                                 BackgroundColor="Red"
                                 Invoked="DeleteItem"
                                 />
@@ -57,6 +66,7 @@
                             SwipeBehaviorOnInvoked="Close">
                             <SwipeItem
                                 Text="Bookmark"
+                                IconImageSource="icon_bookmarks.png"
                                 BackgroundColor="Goldenrod"
                                 Invoked="BookmarkItem"
                                 />
@@ -67,7 +77,8 @@
                         Padding="10"
                         RowSpacing="5"
                         ColumnSpacing="10"
-                        BackgroundColor="{StaticResource Background}">
+                        BackgroundColor="{StaticResource Background}"
+                        >
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
                                 NumberOfTapsRequired="1"
@@ -86,7 +97,8 @@
                             <RowDefinition Height="*" />
                             <RowDefinition Height="2.5*" />
                             <RowDefinition Height="*" />
-                            <RowDefinition Height="1.5*" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="*" />
                         </Grid.RowDefinitions>
                         <Image
                             x:Name="Image"
@@ -97,8 +109,10 @@
                             Grid.ColumnSpan="2"
                             Grid.RowSpan="5"
                             
-                            Source="{Binding HeaderImage}"
+                            Source="{Binding Images[0]}"
                             Aspect="AspectFill"
+                            
+                            BackgroundColor="{StaticResource Background}"
                             />
                         <Label
                             Grid.Column="2"
@@ -111,9 +125,12 @@
                             FontAutoScalingEnabled="True"
                             FontAttributes="Bold"
                             FontSize="11"
-                            LineBreakMode="WordWrap"
+                            LineBreakMode="TailTruncation"
                     
                             Text="{Binding Address}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -129,6 +146,9 @@
                             LineBreakMode="NoWrap"
                     
                             Text="{Binding PropertyType}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -143,7 +163,10 @@
                             FontSize="11"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding StationDist}"
+                            Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -174,59 +197,138 @@
                             FontSize="10"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding DateAdded}"
+                            Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="0"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Start"
+                            HorizontalTextAlignment="Center"
                             VerticalTextAlignment="Center"
                             FontAutoScalingEnabled="True"
-                            FontSize="15"
+                            FontSize="12"
                             FontAttributes="Bold"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding ListPriceStr}"
+                            Text="List Price:"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="1"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Start"
+                            HorizontalTextAlignment="Center"
                             VerticalTextAlignment="Center"
                             FontAutoScalingEnabled="True"
-                            FontAttributes="None"
-                            FontSize="15"
+                            FontAttributes="Bold"
+                            FontSize="12"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding ExpectedYeildStr}"
+                            Text="Expected Yeild:"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Start"
+                            HorizontalTextAlignment="Center"
                             VerticalTextAlignment="Center"
                             FontAutoScalingEnabled="True"
-                            FontAttributes="None"
-                            FontSize="15"
+                            FontAttributes="Bold"
+                            FontSize="12"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding PostcodeRentAverageStr}"
+                            Text="Average Rent:"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                         <Label
                             Grid.Column="3"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Start"
+                            HorizontalTextAlignment="Center"
                             VerticalTextAlignment="Center"
                             FontAutoScalingEnabled="True"
-                            FontAttributes="None"
-                            FontSize="15"
+                            FontAttributes="Bold"
+                            FontSize="12"
                             LineBreakMode="NoWrap"
                     
-                            Text="{Binding Score}"
+                            Text="Our Rating:"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                        <Label
+                            Grid.Column="0"
+                            Grid.Row="6"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontSize="12"
+                            FontAttributes="Bold"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding ListPrice, StringFormat='{0:C0}'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                        <Label
+                            Grid.Column="1"
+                            Grid.Row="6"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                        <Label
+                            Grid.Column="2"
+                            Grid.Row="6"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                        <Label
+                            Grid.Column="3"
+                            Grid.Row="6"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Score, StringFormat='{0}/100'}"
+                            
+                            BackgroundColor="{StaticResource Background}"
+                            TextColor="{StaticResource Foreground}"
                             />
                     </Grid>
                 </SwipeView>
@@ -234,9 +336,12 @@
         </CollectionView.ItemTemplate>
         <CollectionView.Footer>
             <Label
-            Text="End of properties"
-            HorizontalOptions="Center"
-            VerticalOptions="End"
+                Text="End of properties"
+                HorizontalOptions="Center"
+                VerticalOptions="End"
+                
+                BackgroundColor="{StaticResource Background}"
+                TextColor="{StaticResource Foreground}"
             />
         </CollectionView.Footer>
     </CollectionView>
