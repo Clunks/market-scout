@@ -27,7 +27,7 @@
             Spacing="10"
             Padding="10"
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             >
             <CarouselView
                 x:Name="Carousel_images"
@@ -35,7 +35,7 @@
                 
                 IndicatorView="Indicator"
 
-                BackgroundColor="{StaticResource Background}"
+                BackgroundColor="{DynamicResource Background}"
                 >
                 <CarouselView.ItemsLayout>
                     <LinearItemsLayout
@@ -50,7 +50,7 @@
                     </ContentView>
                 </CarouselView.EmptyView>
                 <CarouselView.ItemTemplate>
-                    <DataTemplate>
+                    <DataTemplate x:DataType="x:String">
                         <ImageButton
                             Source="{Binding .}"
 
@@ -59,7 +59,7 @@
                             
                             Clicked="Enlargeimage"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                         />
                     </DataTemplate>
                 </CarouselView.ItemTemplate>
@@ -71,15 +71,15 @@
                 
                 HorizontalOptions="Center"
                 
-                BackgroundColor="{StaticResource Background}"
-                IndicatorColor="{StaticResource Midground}"
-                SelectedIndicatorColor="{StaticResource Primary}"
+                BackgroundColor="{DynamicResource Background}"
+                IndicatorColor="{DynamicResource Midground}"
+                SelectedIndicatorColor="{DynamicResource Primary}"
                 />
 
             <Grid
                 RowSpacing="10"
                 ColumnSpacing="5"
-                BackgroundColor="{StaticResource Background}"
+                BackgroundColor="{DynamicResource Background}"
                 >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="0.27*" />
@@ -109,8 +109,8 @@
                 
                     Text="{Binding Address}"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Border
                     Grid.Column="3"
@@ -119,7 +119,7 @@
                     Grid.ColumnSpan="2"
                     Grid.RowSpan="2"
 
-                    Stroke="{StaticResource Foreground}"
+                    Stroke="{DynamicResource Foreground}"
                     StrokeThickness="2"
                     StrokeShape="RoundRectangle 30,0,30,0"
                     
@@ -147,7 +147,7 @@
                             Text="Our Rating:"
                             
                             BackgroundColor="{Binding ScoreColor}"
-                            TextColor="{StaticResource Foreground}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
                             Grid.Row="1"
@@ -162,7 +162,7 @@
                             Text="{Binding Score, StringFormat='{0}/100'}"
                             
                             BackgroundColor="{Binding ScoreColor}"
-                            TextColor="{StaticResource Foreground}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                     </Grid>
                 </Border>
@@ -179,8 +179,8 @@
                 
                     Text="List Price:"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -195,8 +195,8 @@
                 
                     Text="{Binding ListPrice, StringFormat='{0:C0}'}"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
@@ -211,8 +211,8 @@
                 
                     Text="Average Sale:"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -227,8 +227,8 @@
                 
                     Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -245,8 +245,8 @@
                 
                     Text="Discount:"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="4"
@@ -261,8 +261,8 @@
                 
                     Text="{Binding SalesDiscount, StringFormat='{0:P1}'}"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
@@ -277,8 +277,8 @@
                 
                     Text="Average Rent:"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -293,8 +293,8 @@
                 
                     Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
                 
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -311,8 +311,8 @@
                     
                     Text="Expected Yeild:"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="4"
@@ -327,15 +327,15 @@
                     
                     Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
             </Grid>
             <Grid
                 RowSpacing="5"
                 ColumnSpacing="5"
                 
-                BackgroundColor="{StaticResource Background}"
+                BackgroundColor="{DynamicResource Background}"
                 >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -363,8 +363,8 @@
                     
                     Text="Property Type"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
@@ -381,8 +381,8 @@
                     
                     Text="{Binding PropertyType}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -399,8 +399,8 @@
                     
                     Text="Bedrooms"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -417,8 +417,8 @@
                     
                     Text="{Binding Bedrooms}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -435,8 +435,8 @@
                     
                     Text="Bathrooms"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -453,8 +453,8 @@
                     
                     Text="{Binding Bathrooms}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
@@ -471,8 +471,8 @@
                     
                     Text="Size"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
@@ -489,8 +489,8 @@
                     
                     Text="{Binding Size, StringFormat='{0} Sqmt'}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="4"
@@ -507,8 +507,8 @@
                     
                     Text="Tenure"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="4"
@@ -525,8 +525,8 @@
                     
                     Text="{Binding Tenure}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
             </Grid>
             <!--key features-->
@@ -545,8 +545,8 @@
                 
                 Text="{Binding Description}"
                 
-                BackgroundColor="{StaticResource Background}"
-                TextColor="{StaticResource Foreground}"
+                BackgroundColor="{DynamicResource Background}"
+                TextColor="{DynamicResource Foreground}"
                 />
             <Button
                 x:Name="Button_show_more"
@@ -558,15 +558,15 @@
                 
                 BorderWidth="5"
                 
-                BackgroundColor="{StaticResource Primary}"
-                BorderColor="{StaticResource PrimaryDark}"
-                TextColor="{StaticResource White}"
+                BackgroundColor="{DynamicResource Primary}"
+                BorderColor="{DynamicResource PrimaryDark}"
+                TextColor="{DynamicResource TextDark}"
                 />
             <Grid
                 RowSpacing="5"
                 ColumnSpacing="5"
                 
-                BackgroundColor="{StaticResource Background}"
+                BackgroundColor="{DynamicResource Background}"
                 >
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />
@@ -593,8 +593,8 @@
                     
                     Text="Council Tax"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="0"
@@ -611,8 +611,8 @@
                     
                     Text="{Binding CouncilTaxBand}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -629,8 +629,8 @@
                     
                     Text="Parking"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="1"
@@ -647,8 +647,8 @@
                     
                     Text="{Binding Parking}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -665,8 +665,8 @@
                     
                     Text="Garden"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="2"
@@ -683,8 +683,8 @@
                     
                     Text="{Binding Garden}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
@@ -701,8 +701,8 @@
                     
                     Text="Accessibility"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
                 <Label
                     Grid.Column="3"
@@ -719,8 +719,8 @@
                     
                     Text="{Binding Accessibility}"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
+                    BackgroundColor="{DynamicResource Background}"
+                    TextColor="{DynamicResource Foreground}"
                     />
             </Grid>
             <!--map plugin-->

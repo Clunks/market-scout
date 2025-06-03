@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+b <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              
@@ -13,7 +13,7 @@
         ItemSizingStrategy="MeasureFirstItem"
         SelectionMode="Single"
         
-        BackgroundColor="{StaticResource Background}"
+        BackgroundColor="{DynamicResource Background}"
         >
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
@@ -34,8 +34,8 @@
                 HorizontalOptions="Center"
                 VerticalOptions="Start"
                 
-                BackgroundColor="{StaticResource Background}"
-                TextColor="{StaticResource Foreground}"
+                BackgroundColor="{DynamicResource Background}"
+                TextColor="{DynamicResource Foreground}"
                 />
             --><!--sort options price asc desc etc--><!--
         </CollectionView.Header>-->
@@ -46,7 +46,7 @@
                 <SwipeView
                     Threshold="100"
                      
-                    BackgroundColor="{StaticResource Background}"
+                    BackgroundColor="{DynamicResource Background}"
                     >
                     <SwipeView.LeftItems>
                         <SwipeItems
@@ -76,7 +76,7 @@
                     <Grid
                         RowSpacing="5"
                         ColumnSpacing="5"
-                        BackgroundColor="{StaticResource Background}"
+                        BackgroundColor="{DynamicResource Background}"
                         >
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
@@ -111,7 +111,7 @@
                             Source="{Binding Images[0]}"
                             Aspect="AspectFill"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                             />
                         <Label
                             Grid.Column="2"
@@ -128,8 +128,8 @@
                     
                             Text="{Binding Address}"
                             
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
+                            BackgroundColor="{DynamicResource Background}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -146,8 +146,8 @@
                     
                             Text="{Binding PropertyType}"
                             
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
+                            BackgroundColor="{DynamicResource Background}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -164,8 +164,8 @@
                     
                             Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
                             
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
+                            BackgroundColor="{DynamicResource Background}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -182,6 +182,9 @@
                             MaxLines="3"
                     
                             Text="{Binding Description}"
+                            
+                            BackgroundColor="{DynamicResource Background}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
                             Grid.Column="2"
@@ -198,22 +201,22 @@
                     
                             Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
                             
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
+                            BackgroundColor="{DynamicResource Background}"
+                            TextColor="{DynamicResource Foreground}"
                             />
                         <Border
                             Grid.Column="0"
                             Grid.Row="5"
 
-                            Stroke="{StaticResource Foreground}"
+                            Stroke="{DynamicResource Foreground}"
                             StrokeThickness="2"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                             >
                             <Grid
                                 Padding="5"
                                 RowSpacing="5"
-                                BackgroundColor="{StaticResource Background}"
+                                BackgroundColor="{DynamicResource Background}"
                                 >
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
@@ -237,8 +240,8 @@
                     
                                     Text="List Price:"
                             
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
                                     Grid.Row="1"
@@ -252,8 +255,8 @@
                     
                                     Text="{Binding ListPrice, StringFormat='{0:C0}'}"
                             
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
@@ -261,15 +264,15 @@
                             Grid.Column="1"
                             Grid.Row="5"
 
-                            Stroke="{StaticResource Foreground}"
+                            Stroke="{DynamicResource Foreground}"
                             StrokeThickness="2"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                             >
                             <Grid
                                 Padding="5"
                                 RowSpacing="5"
-                                BackgroundColor="{StaticResource Background}"
+                                BackgroundColor="{DynamicResource Background}"
                                 >
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
@@ -293,8 +296,8 @@
                     
                                     Text="Expected Yeild:"
      
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
                                     Grid.Row="1"
@@ -308,8 +311,8 @@
                     
                                     Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
                             
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
@@ -317,15 +320,15 @@
                             Grid.Column="2"
                             Grid.Row="5"
                             
-                            Stroke="{StaticResource Foreground}"
+                            Stroke="{DynamicResource Foreground}"
                             StrokeThickness="2"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                             >
                             <Grid
                                 Padding="5"
                                 RowSpacing="5"
-                                BackgroundColor="{StaticResource Background}"
+                                BackgroundColor="{DynamicResource Background}"
                                 >
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
@@ -349,8 +352,8 @@
                     
                                     Text="Average Rent:"
                             
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
                                     Grid.Row="1"
@@ -364,8 +367,8 @@
                     
                                     Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
                             
-                                    BackgroundColor="{StaticResource Background}"
-                                    TextColor="{StaticResource Foreground}"
+                                    BackgroundColor="{DynamicResource Background}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
@@ -373,7 +376,7 @@
                             Grid.Column="3"
                             Grid.Row="5"
 
-                            Stroke="{StaticResource Foreground}"
+                            Stroke="{DynamicResource Foreground}"
                             StrokeThickness="2"
                             
                             BackgroundColor="{Binding ScoreColor}"
@@ -406,7 +409,7 @@
                                     Text="Our Rating:"
                             
                                     BackgroundColor="{Binding ScoreColor}"
-                                    TextColor="{StaticResource Foreground}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
                                     Grid.Row="1"
@@ -421,7 +424,7 @@
                                     Text="{Binding Score, StringFormat='{0}/100'}"
                             
                                     BackgroundColor="{Binding ScoreColor}"
-                                    TextColor="{StaticResource Foreground}"
+                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
@@ -431,13 +434,13 @@
                             
                             Grid.ColumnSpan="4"
 
-                            Stroke="{StaticResource Primary}"
+                            Stroke="{DynamicResource Primary}"
                             StrokeThickness="4"
                             StrokeShape="Line 400,0"
                             
                             VerticalOptions="Center"
                             
-                            BackgroundColor="{StaticResource Background}"
+                            BackgroundColor="{DynamicResource Background}"
                             />
                     </Grid>
                 </SwipeView>
@@ -449,8 +452,8 @@
                 HorizontalOptions="Center"
                 VerticalOptions="End"
                 
-                BackgroundColor="{StaticResource Background}"
-                TextColor="{StaticResource Foreground}"
+                BackgroundColor="{DynamicResource Background}"
+                TextColor="{DynamicResource Foreground}"
             />
         </CollectionView.Footer>-->
     </CollectionView>

@@ -12,7 +12,7 @@
         
         Padding="10"
         
-        BackgroundColor="{StaticResource Background}"
+        BackgroundColor="{DynamicResource Background}"
         >
         
     </Views:PropertyList>

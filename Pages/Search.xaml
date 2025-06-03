@@ -15,59 +15,41 @@
         AlignItems="Stretch"
         Wrap="NoWrap"
         
-        BackgroundColor="{StaticResource Background}"
+        BackgroundColor="{DynamicResource Background}"
         >
         <Grid
             FlexLayout.Grow="1"
 
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="3*" />
                 <ColumnDefinition Width="2*" />
             </Grid.ColumnDefinitions>
             <Entry
-                Grid.Column="0"
-                
                 x:Name="Entry_postcode"
+                
+                Grid.Column="0"
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
                 Placeholder="Enter a postcode"
                 
                 Focused="PostcodeFocused"
                 Unfocused="PostcodeUnfocused"
                 TextChanged="EditPostcode"
-                
-                BackgroundColor="{StaticResource Background}"
-                PlaceholderColor="{StaticResource Midground}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
-                Grid.Column="1"
-                
                 x:Name="Picker_postcode_range"
                 
-                Margin="5"
+                Grid.Column="1"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
+                Margin="5"
                 
                 ItemsSource="{Binding PostcodeRanges}"
                 
                 SelectedIndexChanged="EditPostcodeRange"
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
         </Grid>
         <FlexLayout
@@ -77,7 +59,7 @@
             AlignItems="Stretch"
             Wrap="NoWrap"
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             >
             <Picker
                 x:Name="Picker_price_min"
@@ -86,19 +68,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource="{Binding PricesMin}"
                 
                 SelectedIndexChanged="EditPriceMin"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_price_max"
@@ -107,19 +79,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource="{Binding PricesMax}"
                 
                 SelectedIndexChanged="EditPriceMax"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_yield_min"
@@ -128,19 +90,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource="{Binding Yields}"
                 
                 SelectedIndexChanged="EditYieldMin"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
         </FlexLayout>
         <FlexLayout
@@ -150,7 +102,7 @@
             AlignItems="Stretch"
             Wrap="NoWrap"
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             >
             <Picker
                 x:Name="Picker_bedrooms_min"
@@ -159,19 +111,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"   
-                
                 ItemsSource ="{Binding BedroomsMin}"
                 
                 SelectedIndexChanged="EditBedroomMin"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bedrooms_max"
@@ -180,19 +122,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource ="{Binding BedroomsMax}"
                 
                 SelectedIndexChanged="EditBedroomMax"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bathrooms_min"
@@ -201,19 +133,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource="{Binding BathroomsMin}"
                 
                 SelectedIndexChanged="EditBathroomMin"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
             <Picker
                 x:Name="Picker_bathrooms_max"
@@ -222,19 +144,9 @@
                 
                 Margin="5"
                 
-                HorizontalTextAlignment="Center"
-                VerticalTextAlignment="End"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                
                 ItemsSource="{Binding BathroomsMax}"
                 
                 SelectedIndexChanged="EditBathroomMax"
-                
-                BackgroundColor="{StaticResource Background}"
-                TitleColor="{StaticResource Primary}"
-                TextColor="{StaticResource Foreground}"
                 />
         </FlexLayout>
         <Label
@@ -251,8 +163,8 @@
 
             Text="Property types:"
             
-            BackgroundColor="{StaticResource Background}"
-            TextColor="{StaticResource Foreground}"
+            BackgroundColor="{DynamicResource Background}"
+            TextColor="{DynamicResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_property_type"
@@ -264,7 +176,7 @@
             AlignContent="Stretch"
             Wrap="Wrap"
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             />
         <Label
             FlexLayout.Grow="0.5"
@@ -280,8 +192,8 @@
             
             Text="Property search terms:"
             
-            BackgroundColor="{StaticResource Background}"
-            TextColor="{StaticResource Foreground}"
+            BackgroundColor="{DynamicResource Background}"
+            TextColor="{DynamicResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_search_terms"
@@ -293,7 +205,7 @@
             AlignContent="Stretch"
             Wrap="Wrap"
             
-            BackgroundColor="{StaticResource Background}"
+            BackgroundColor="{DynamicResource Background}"
             />
         <Button
             FlexLayout.Grow="1"
@@ -309,9 +221,9 @@
             
             BorderWidth="5"
             
-            BackgroundColor="{StaticResource Primary}"
-            BorderColor="{StaticResource PrimaryDark}"
-            TextColor="{StaticResource Foreground}"
+            BackgroundColor="{DynamicResource Primary}"
+            BorderColor="{DynamicResource PrimaryDark}"
+            TextColor="{DynamicResource Foreground}"
             />
     </FlexLayout>
 </ContentPage>

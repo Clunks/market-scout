@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    
+    x:Class="MarketScout.Resources.Themes.ComponentStyles"
+    
+    xmlns:Controls="clr-namespace:MarketScout.Controls"
+    >
+
+    <Style TargetType="Entry">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="PlaceholderColor" Value="{DynamicResource Midground}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+    
+    <Style TargetType="Picker">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+        
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+        
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_15">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+
+        <Setter Property="BorderWidth" Value="5"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
+        <Setter Property="BorderColor" Value="{DynamicResource PrimaryDark}"/>
+        <Setter Property="TextColor" Value="{DynamicResource TextDark}"/>
+    </Style>
+
+    <Style TargetType="Controls:Toggle">
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="15"/>
+
+        <Setter Property="BorderWidth" Value="5"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
+        <Setter Property="BorderColor" Value="{DynamicResource PrimaryDark}"/>
+        <Setter Property="TextColor" Value="{DynamicResource TextDark}"/>
+    </Style>
+</ResourceDictionary>
