@@ -10,6 +10,8 @@
     <Views:PropertyList
         x:Name="Property_list"
         
+        Padding="10"
+        
         BackgroundColor="{StaticResource Background}"
         >
         

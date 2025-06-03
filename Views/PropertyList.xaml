@@ -28,7 +28,7 @@
                 <!--add empty view / loading template-->
             </ContentView>
         </CollectionView.EmptyView>
-        <CollectionView.Header>
+        <!--<CollectionView.Header>
             <Label
                 Text="Properties"
                 HorizontalOptions="Center"
@@ -37,15 +37,15 @@
                 BackgroundColor="{StaticResource Background}"
                 TextColor="{StaticResource Foreground}"
                 />
-            <!--sort options price asc desc etc-->
-        </CollectionView.Header>
+            --><!--sort options price asc desc etc--><!--
+        </CollectionView.Header>-->
         <CollectionView.ItemTemplate>
             <DataTemplate
             x:DataType="Models:PropertyCard"
             >
                 <SwipeView
                     Threshold="100"
-                    
+                     
                     BackgroundColor="{StaticResource Background}"
                     >
                     <SwipeView.LeftItems>
@@ -74,9 +74,8 @@
                     </SwipeView.RightItems>
                     <!--<Frame></Frame>-->
                     <Grid
-                        Padding="10"
                         RowSpacing="5"
-                        ColumnSpacing="10"
+                        ColumnSpacing="5"
                         BackgroundColor="{StaticResource Background}"
                         >
                         <Grid.GestureRecognizers>
@@ -92,13 +91,13 @@
                             <ColumnDefinition Width="*" />
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="2.5*" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
-                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="20" />
                         </Grid.RowDefinitions>
                         <Image
                             x:Name="Image"
@@ -202,139 +201,249 @@
                             BackgroundColor="{StaticResource Background}"
                             TextColor="{StaticResource Foreground}"
                             />
-                        <Label
+                        <Border
                             Grid.Column="0"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="List Price:"
+                            Stroke="{StaticResource Foreground}"
+                            StrokeThickness="2"
                             
                             BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
+                            >
+                            <Grid
+                                Padding="5"
+                                RowSpacing="5"
+                                BackgroundColor="{StaticResource Background}"
+                                >
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        NumberOfTapsRequired="1"
+                                        Tapped="ViewProperty"
+                                        />
+                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Label
+                                    Grid.Row="0"
+                                
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="List Price:"
+                            
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                                <Label
+                                    Grid.Row="1"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontSize="12"
+                                    FontAttributes="Bold"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="{Binding ListPrice, StringFormat='{0:C0}'}"
+                            
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                            </Grid>
+                        </Border>
+                        <Border
                             Grid.Column="1"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="Expected Yeild:"
+                            Stroke="{StaticResource Foreground}"
+                            StrokeThickness="2"
                             
                             BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
+                            >
+                            <Grid
+                                Padding="5"
+                                RowSpacing="5"
+                                BackgroundColor="{StaticResource Background}"
+                                >
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        NumberOfTapsRequired="1"
+                                        Tapped="ViewProperty"
+                                        />
+                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Label
+                                     Grid.Row="0"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="Expected Yeild:"
+     
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                                <Label
+                                    Grid.Row="1"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
+                            
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                            </Grid>
+                        </Border>
+                        <Border
                             Grid.Column="2"
                             Grid.Row="5"
-
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="Average Rent:"
+                            
+                            Stroke="{StaticResource Foreground}"
+                            StrokeThickness="2"
                             
                             BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
+                            >
+                            <Grid
+                                Padding="5"
+                                RowSpacing="5"
+                                BackgroundColor="{StaticResource Background}"
+                                >
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        NumberOfTapsRequired="1"
+                                        Tapped="ViewProperty"
+                                        />
+                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Label
+                                    Grid.Row="0"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="Average Rent:"
+                            
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                                <Label
+                                    Grid.Row="1"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                            
+                                    BackgroundColor="{StaticResource Background}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                            </Grid>
+                        </Border>
+                        <Border
                             Grid.Column="3"
                             Grid.Row="5"
 
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="Our Rating:"
+                            Stroke="{StaticResource Foreground}"
+                            StrokeThickness="2"
                             
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
+                            BackgroundColor="{Binding ScoreColor}"
+                            >
+                            <Grid
+                                Padding="5"
+                                RowSpacing="5"
+                                BackgroundColor="{Binding ScoreColor}"
+                                >
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer
+                                        NumberOfTapsRequired="1"
+                                        Tapped="ViewProperty"
+                                        />
+                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Label
+                                    Grid.Row="0"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="Our Rating:"
+                            
+                                    BackgroundColor="{Binding ScoreColor}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                                <Label
+                                    Grid.Row="1"
+
+                                    HorizontalTextAlignment="Center"
+                                    VerticalTextAlignment="Center"
+                                    FontAutoScalingEnabled="True"
+                                    FontAttributes="Bold"
+                                    FontSize="12"
+                                    LineBreakMode="NoWrap"
+                    
+                                    Text="{Binding Score, StringFormat='{0}/100'}"
+                            
+                                    BackgroundColor="{Binding ScoreColor}"
+                                    TextColor="{StaticResource Foreground}"
+                                    />
+                            </Grid>
+                        </Border>
+                        <Border
                             Grid.Column="0"
                             Grid.Row="6"
+                            
+                            Grid.ColumnSpan="4"
 
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontSize="12"
-                            FontAttributes="Bold"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="{Binding ListPrice, StringFormat='{0:C0}'}"
+                            Stroke="{StaticResource Primary}"
+                            StrokeThickness="4"
+                            StrokeShape="Line 400,0"
+                            
+                            VerticalOptions="Center"
                             
                             BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
-                            Grid.Column="1"
-                            Grid.Row="6"
-
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
-                            
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
-                            Grid.Column="2"
-                            Grid.Row="6"
-
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
-                            
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
-                            />
-                        <Label
-                            Grid.Column="3"
-                            Grid.Row="6"
-
-                            HorizontalTextAlignment="Center"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="12"
-                            LineBreakMode="NoWrap"
-                    
-                            Text="{Binding Score, StringFormat='{0}/100'}"
-                            
-                            BackgroundColor="{StaticResource Background}"
-                            TextColor="{StaticResource Foreground}"
                             />
                     </Grid>
                 </SwipeView>
             </DataTemplate>
         </CollectionView.ItemTemplate>
-        <CollectionView.Footer>
+        <!--<CollectionView.Footer>
             <Label
                 Text="End of properties"
                 HorizontalOptions="Center"
@@ -343,6 +452,6 @@
                 BackgroundColor="{StaticResource Background}"
                 TextColor="{StaticResource Foreground}"
             />
-        </CollectionView.Footer>
+        </CollectionView.Footer>-->
     </CollectionView>
 </ContentView>

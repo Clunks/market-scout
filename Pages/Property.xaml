@@ -9,15 +9,6 @@
              >
     
     <!--
-    image carousel
-    list price - postcode average sale (last 6 months) - area average sale (last 6 months)
-    sales discount - 1-(listprice/average sale))*100
-    postcode average rent/month - area average rent/month
-    rent yeild - ((rent*12)/list price)*100
-    
-    property type
-    bedrooms
-    bathrooms
     
     epc rating (energy)
     
@@ -29,14 +20,11 @@
     averae sales price per plot size
     
     if property sales price to house/plot raio is beetter than post code or area average, highlight on listing
-    
-    
-    our score
     -->
     <ScrollView>
         <StackLayout
             Orientation="Vertical"
-            Spacing="5"
+            Spacing="10"
             Padding="10"
             
             BackgroundColor="{StaticResource Background}"
@@ -87,95 +75,232 @@
                 IndicatorColor="{StaticResource Midground}"
                 SelectedIndicatorColor="{StaticResource Primary}"
                 />
-            <Label
-                FlexLayout.Grow="1"
-                
-                Margin="5"
-                
-                HorizontalTextAlignment="Start"
-                VerticalTextAlignment="Center"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                LineBreakMode="NoWrap"
-                
-                Text="{Binding Address}"
-                
-                BackgroundColor="{StaticResource Background}"
-                TextColor="{StaticResource Foreground}"
-                />
-            <Label
-                FlexLayout.Grow="1"
-                
-                Margin="5"
-                
-                HorizontalTextAlignment="Start"
-                VerticalTextAlignment="Center"
-                FontAutoScalingEnabled="True"
-                FontAttributes="Bold"
-                FontSize="15"
-                LineBreakMode="NoWrap"
-                
-                Text="{Binding ListPrice, StringFormat='List Price: {0:C0}'}"
-                
-                BackgroundColor="{StaticResource Background}"
-                TextColor="{StaticResource Foreground}"
-                />
-            <FlexLayout
-                Margin="5"
-                
-                Direction="Row"
-                JustifyContent="SpaceEvenly"
-                AlignItems="Stretch"
-                AlignContent="Stretch"
-                Wrap="NoWrap"
 
+            <Grid
+                RowSpacing="10"
+                ColumnSpacing="5"
                 BackgroundColor="{StaticResource Background}"
                 >
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="0.27*" />
+                    <ColumnDefinition Width="0.23*" />
+                    <ColumnDefinition Width="0.2*" />
+                    <ColumnDefinition Width="0.125*" />
+                    <ColumnDefinition Width="0.175*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
                 <Label
-                    FlexLayout.Grow="1"
+                    Grid.Column="0"
+                    Grid.Row="0"
+                    
+                    Grid.ColumnSpan="3"
+                    
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="{Binding Address}"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Border
+                    Grid.Column="3"
+                    Grid.Row="0"
+                    
+                    Grid.ColumnSpan="2"
+                    Grid.RowSpan="2"
 
-                    HorizontalTextAlignment="Start"
-                    VerticalTextAlignment="Center"
-                    FontAutoScalingEnabled="True"
-                    FontAttributes="Bold"
-                    FontSize="15"
-                    LineBreakMode="NoWrap"
+                    Stroke="{StaticResource Foreground}"
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 30,0,30,0"
                     
-                    Text="{Binding PostcodeAverageSale6, StringFormat='Average Sale: {0:C0}'}"
+                    BackgroundColor="{Binding ScoreColor}"
+                    >
+                    <Grid
+                        Padding="5"
+                        RowSpacing="5"
+                        BackgroundColor="{Binding ScoreColor}"
+                        >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Label
+                            Grid.Row="0"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            LineBreakMode="NoWrap"
                     
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
-                    />
+                            Text="Our Rating:"
+                            
+                            BackgroundColor="{Binding ScoreColor}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                        <Label
+                            Grid.Row="1"
+
+                            HorizontalTextAlignment="Center"
+                            VerticalTextAlignment="Center"
+                            FontAutoScalingEnabled="True"
+                            FontAttributes="Bold"
+                            FontSize="12"
+                            LineBreakMode="NoWrap"
+                    
+                            Text="{Binding Score, StringFormat='{0}/100'}"
+                            
+                            BackgroundColor="{Binding ScoreColor}"
+                            TextColor="{StaticResource Foreground}"
+                            />
+                    </Grid>
+                </Border>
                 <Label
-                    FlexLayout.Grow="1"
-                    
-                    HorizontalTextAlignment="Start"
-                    VerticalTextAlignment="Center"
-                    FontAutoScalingEnabled="True"
-                    FontAttributes="Bold"
-                    FontSize="15"
-                    LineBreakMode="NoWrap"
-                    
-                    Text="{Binding SalesDiscount, StringFormat='Discount: {0:P1}'}"
-                    
-                    BackgroundColor="{StaticResource Background}"
-                    TextColor="{StaticResource Foreground}"
-                    />
-            </FlexLayout>
-            <FlexLayout
-                Margin="5"
+                    Grid.Column="0"
+                    Grid.Row="1"
                 
-                Direction="Row"
-                JustifyContent="SpaceEvenly"
-                AlignItems="Stretch"
-                AlignContent="Stretch"
-                Wrap="NoWrap"
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
                 
-                BackgroundColor="{StaticResource Background}"
-                >
+                    Text="List Price:"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
                 <Label
-                    FlexLayout.Grow="1"
+                    Grid.Column="1"
+                    Grid.Row="1"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="{Binding ListPrice, StringFormat='{0:C0}'}"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="2"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="Average Sale:"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="2"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="2"
+                    
+                    Grid.ColumnSpan="2"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="Discount:"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="4"
+                    Grid.Row="2"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="{Binding SalesDiscount, StringFormat='{0:P1}'}"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="0"
+                    Grid.Row="3"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="Average Rent:"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="1"
+                    Grid.Row="3"
+                
+                    HorizontalTextAlignment="Start"
+                    VerticalTextAlignment="Center"
+                    FontAutoScalingEnabled="True"
+                    FontAttributes="Bold"
+                    FontSize="15"
+                    LineBreakMode="NoWrap"
+                
+                    Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                
+                    BackgroundColor="{StaticResource Background}"
+                    TextColor="{StaticResource Foreground}"
+                    />
+                <Label
+                    Grid.Column="2"
+                    Grid.Row="3"
+                    
+                    Grid.ColumnSpan="2"
                     
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
@@ -184,13 +309,14 @@
                     FontSize="15"
                     LineBreakMode="NoWrap"
                     
-                    Text="{Binding PostcodeAverageRent6, StringFormat='Average Rent: {0:C0}'}"
+                    Text="Expected Yeild:"
                     
                     BackgroundColor="{StaticResource Background}"
                     TextColor="{StaticResource Foreground}"
                     />
                 <Label
-                    FlexLayout.Grow="1"
+                    Grid.Column="4"
+                    Grid.Row="3"
                     
                     HorizontalTextAlignment="Start"
                     VerticalTextAlignment="Center"
@@ -199,15 +325,15 @@
                     FontSize="15"
                     LineBreakMode="NoWrap"
                     
-                    Text="{Binding ExpectedYeild, StringFormat='Expected Yeild: {0:P1}'}"
+                    Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
                     
                     BackgroundColor="{StaticResource Background}"
                     TextColor="{StaticResource Foreground}"
                     />
-            </FlexLayout>
+            </Grid>
             <Grid
                 RowSpacing="5"
-                ColumnSpacing="10"
+                ColumnSpacing="5"
                 
                 BackgroundColor="{StaticResource Background}"
                 >
@@ -232,7 +358,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Property Type"
@@ -250,7 +376,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding PropertyType}"
@@ -268,7 +394,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Bedrooms"
@@ -286,7 +412,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Bedrooms}"
@@ -304,7 +430,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Bathrooms"
@@ -322,7 +448,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Bathrooms}"
@@ -340,7 +466,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Size"
@@ -358,7 +484,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Size, StringFormat='{0} Sqmt'}"
@@ -376,7 +502,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Tenure"
@@ -394,7 +520,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Tenure}"
@@ -438,7 +564,7 @@
                 />
             <Grid
                 RowSpacing="5"
-                ColumnSpacing="10"
+                ColumnSpacing="5"
                 
                 BackgroundColor="{StaticResource Background}"
                 >
@@ -462,7 +588,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Council Tax"
@@ -480,7 +606,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding CouncilTaxBand}"
@@ -498,7 +624,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Parking"
@@ -516,7 +642,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Parking}"
@@ -534,7 +660,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Garden"
@@ -552,7 +678,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Garden}"
@@ -570,7 +696,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="Accessibility"
@@ -588,7 +714,7 @@
                     VerticalTextAlignment="Center"
                     FontAutoScalingEnabled="True"
                     FontAttributes="Bold"
-                    FontSize="15"
+                    FontSize="13"
                     LineBreakMode="NoWrap"
                     
                     Text="{Binding Accessibility}"

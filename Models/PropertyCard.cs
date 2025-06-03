@@ -81,5 +81,20 @@ namespace MarketScout.Models
                 return (int)Math.Round((ExpectedYeild * 1000) + ((Math.Round((decimal)PostcodeAverageSale6 / PostcodeAverageSale24, 3) - 1) * 100) + ((Math.Round((decimal)PostcodeAverageRent6 / PostcodeAverageRent24, 3) - 1) * 100) + (SalesDiscount * 100));
             }
         }
+
+        public Color ScoreColor
+        {
+            get
+            {
+                if (Score > 100) return Color.FromRgb(120, 81, 169);
+
+                decimal scoreDecimal = Score / 100m;
+
+                int redValue = scoreDecimal < 0.5m ? 255 : (int)Math.Round(255 * (2 * (1 - scoreDecimal)));
+                int greenValue = scoreDecimal > 0.5m ? 255 : (int)Math.Round(255 * (2 * scoreDecimal));
+                
+                return Color.FromRgb(redValue, greenValue, 0);
+            }
+        }
     }
 }
