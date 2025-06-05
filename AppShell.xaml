@@ -8,17 +8,23 @@
     
     Shell.FlyoutBehavior="Disabled"
     Shell.NavBarIsVisible="False"
+    
+    Shell.TabBarBackgroundColor="{DynamicResource Background}"
+    Shell.TabBarTitleColor="{DynamicResource Primary}"
+    Shell.TabBarForegroundColor="{DynamicResource Primary}"
+    Shell.TabBarUnselectedColor="{DynamicResource Foreground}"
     >
-
     <TabBar
         x:Name="TabBar"
-        Route="TabBar">
+        Route="TabBar"
+        >
         <ShellContent
             x:Name="Search"
             Route="Search"
             ContentTemplate="{DataTemplate pages:Search}" 
             Title="Search"
-            Icon="icon_search"/>
+            Icon="icon_search"
+            />
         <ShellContent
             x:Name="Properties"
             Route="Properties"

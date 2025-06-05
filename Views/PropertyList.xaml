@@ -8,20 +8,17 @@
              >
     <CollectionView
         x:Name="Collection_properties"
+
         RemainingItemsThreshold="5"
-        RemainingItemsThresholdReached="FetchNextData"
         ItemSizingStrategy="MeasureFirstItem"
         SelectionMode="Single"
         
-        BackgroundColor="{DynamicResource Background}"
+        RemainingItemsThresholdReached="FetchNextData"
         >
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
-            Orientation="Vertical"
-            ItemSpacing="0"
-            SnapPointsType="Mandatory"
-            SnapPointsAlignment="Start"
-            />
+                Orientation="Vertical"
+                />
         </CollectionView.ItemsLayout>
         <CollectionView.EmptyView>
             <ContentView>
@@ -43,15 +40,12 @@
             <DataTemplate
             x:DataType="Models:PropertyCard"
             >
-                <SwipeView
-                    Threshold="100"
-                     
-                    BackgroundColor="{DynamicResource Background}"
-                    >
+                <SwipeView>
                     <SwipeView.LeftItems>
                         <SwipeItems
                             Mode="Execute"
-                            SwipeBehaviorOnInvoked="Close">
+                            SwipeBehaviorOnInvoked="Close"
+                            >
                             <SwipeItem
                                 Text="Delete"
                                 IconImageSource="recycle_bin.png"
@@ -63,7 +57,8 @@
                     <SwipeView.RightItems>
                         <SwipeItems
                             Mode="Execute"
-                            SwipeBehaviorOnInvoked="Close">
+                            SwipeBehaviorOnInvoked="Close"
+                            >
                             <SwipeItem
                                 Text="Bookmark"
                                 IconImageSource="icon_bookmarks.png"
@@ -73,11 +68,7 @@
                         </SwipeItems>
                     </SwipeView.RightItems>
                     <!--<Frame></Frame>-->
-                    <Grid
-                        RowSpacing="5"
-                        ColumnSpacing="5"
-                        BackgroundColor="{DynamicResource Background}"
-                        >
+                    <Grid>
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
                                 NumberOfTapsRequired="1"
@@ -101,123 +92,59 @@
                         </Grid.RowDefinitions>
                         <Image
                             x:Name="Image"
-                        
                             Grid.Column="0"
                             Grid.Row="0"
-                    
                             Grid.ColumnSpan="2"
                             Grid.RowSpan="5"
-                            
-                            Source="{Binding Images[0]}"
                             Aspect="AspectFill"
-                            
-                            BackgroundColor="{DynamicResource Background}"
                             />
                         <Label
+                            Style="{DynamicResource label_plist}"
                             Grid.Column="2"
                             Grid.Row="0"
-                    
                             Grid.ColumnSpan="2"
-                            
-                            HorizontalTextAlignment="Start"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="11"
                             LineBreakMode="TailTruncation"
-                    
                             Text="{Binding Address}"
-                            
-                            BackgroundColor="{DynamicResource Background}"
-                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
+                            Style="{DynamicResource label_plist}"
                             Grid.Column="2"
                             Grid.Row="1"
-                            
                             Grid.ColumnSpan="2"
-                            
-                            HorizontalTextAlignment="Start"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
                             FontAttributes="None"
-                            FontSize="11"
-                            LineBreakMode="NoWrap"
-                    
                             Text="{Binding PropertyType}"
-                            
-                            BackgroundColor="{DynamicResource Background}"
-                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
+                            Style="{DynamicResource label_plist}"
                             Grid.Column="2"
                             Grid.Row="2"
-                            
                             Grid.ColumnSpan="2"
-                    
-                            HorizontalTextAlignment="Start"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
-                            FontSize="11"
-                            LineBreakMode="NoWrap"
-                    
                             Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
-                            
-                            BackgroundColor="{DynamicResource Background}"
-                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
+                            Style="{DynamicResource label_plist}"
                             Grid.Column="2"
                             Grid.Row="3"
-                            
                             Grid.ColumnSpan="2"
-                    
-                            HorizontalTextAlignment="Start"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
                             FontAttributes="None"
                             FontSize="10"
                             LineBreakMode="TailTruncation"
                             MaxLines="3"
-                    
                             Text="{Binding Description}"
-                            
-                            BackgroundColor="{DynamicResource Background}"
-                            TextColor="{DynamicResource Foreground}"
                             />
                         <Label
+                            Style="{DynamicResource label_plist}"
                             Grid.Column="2"
                             Grid.Row="4"
-                    
                             Grid.ColumnSpan="2"
-                            
-                            HorizontalTextAlignment="Start"
-                            VerticalTextAlignment="Center"
-                            FontAutoScalingEnabled="True"
-                            FontAttributes="Bold"
                             FontSize="10"
-                            LineBreakMode="NoWrap"
-                    
                             Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
-                            
-                            BackgroundColor="{DynamicResource Background}"
-                            TextColor="{DynamicResource Foreground}"
                             />
                         <Border
                             Grid.Column="0"
                             Grid.Row="5"
-
-                            Stroke="{DynamicResource Foreground}"
-                            StrokeThickness="2"
-                            
-                            BackgroundColor="{DynamicResource Background}"
                             >
-                            <Grid
-                                Padding="5"
-                                RowSpacing="5"
-                                BackgroundColor="{DynamicResource Background}"
-                                >
+                            <Grid>
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
                                         NumberOfTapsRequired="1"
@@ -229,51 +156,22 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="0"
-                                
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontSize="12"
-                                    FontAttributes="Bold"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="List Price:"
-                            
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontSize="12"
-                                    FontAttributes="Bold"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="{Binding ListPrice, StringFormat='{0:C0}'}"
-                            
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
                         <Border
                             Grid.Column="1"
                             Grid.Row="5"
-
-                            Stroke="{DynamicResource Foreground}"
-                            StrokeThickness="2"
-                            
-                            BackgroundColor="{DynamicResource Background}"
                             >
-                            <Grid
-                                Padding="5"
-                                RowSpacing="5"
-                                BackgroundColor="{DynamicResource Background}"
-                                >
+                            <Grid>
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
                                         NumberOfTapsRequired="1"
@@ -285,51 +183,22 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Label
-                                     Grid.Row="0"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
+                                    Style="{DynamicResource label_bordered}"
+                                    Grid.Row="0"
                                     Text="Expected Yeild:"
-     
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
-                            
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
                         <Border
                             Grid.Column="2"
                             Grid.Row="5"
-                            
-                            Stroke="{DynamicResource Foreground}"
-                            StrokeThickness="2"
-                            
-                            BackgroundColor="{DynamicResource Background}"
                             >
-                            <Grid
-                                Padding="5"
-                                RowSpacing="5"
-                                BackgroundColor="{DynamicResource Background}"
-                                >
+                            <Grid>
                                 <Grid.GestureRecognizers>
                                     <TapGestureRecognizer
                                         NumberOfTapsRequired="1"
@@ -341,49 +210,24 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="0"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="Average Rent:"
-                            
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
-                            
-                                    BackgroundColor="{DynamicResource Background}"
-                                    TextColor="{DynamicResource Foreground}"
                                     />
                             </Grid>
                         </Border>
                         <Border
                             Grid.Column="3"
                             Grid.Row="5"
-
-                            Stroke="{DynamicResource Foreground}"
-                            StrokeThickness="2"
-                            
+                            Stroke="{Binding ScoreBorder}"
                             BackgroundColor="{Binding ScoreColor}"
                             >
                             <Grid
-                                Padding="5"
-                                RowSpacing="5"
                                 BackgroundColor="{Binding ScoreColor}"
                                 >
                                 <Grid.GestureRecognizers>
@@ -397,49 +241,29 @@
                                     <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="0"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="Our Rating:"
-                            
                                     BackgroundColor="{Binding ScoreColor}"
-                                    TextColor="{DynamicResource Foreground}"
+                                    TextColor="{DynamicResource TextDark}"
                                     />
                                 <Label
+                                    Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-
-                                    HorizontalTextAlignment="Center"
-                                    VerticalTextAlignment="Center"
-                                    FontAutoScalingEnabled="True"
-                                    FontAttributes="Bold"
-                                    FontSize="12"
-                                    LineBreakMode="NoWrap"
-                    
                                     Text="{Binding Score, StringFormat='{0}/100'}"
-                            
                                     BackgroundColor="{Binding ScoreColor}"
-                                    TextColor="{DynamicResource Foreground}"
+                                    TextColor="{DynamicResource TextDark}"
                                     />
                             </Grid>
                         </Border>
                         <Border
                             Grid.Column="0"
                             Grid.Row="6"
-                            
                             Grid.ColumnSpan="4"
-
                             Stroke="{DynamicResource Primary}"
                             StrokeThickness="4"
-                            StrokeShape="Line 400,0"
-                            
+                            StrokeShape="Line 1000,0"
                             VerticalOptions="Center"
-                            
                             BackgroundColor="{DynamicResource Background}"
                             />
                     </Grid>

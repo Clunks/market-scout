@@ -38,7 +38,7 @@ namespace MarketScout.Models
 
         public Color PrimaryDarkColour { get; set; }
 
-        public Color ForegroundColour { get; set; }
+        public Color TextDark { get; set; }
 
         public SearchPage() 
         {
@@ -48,8 +48,8 @@ namespace MarketScout.Models
             App.Current.Resources.TryGetValue("PrimaryDark", out object primaryDark);
             PrimaryDarkColour = (Color)primaryDark;
 
-            App.Current.Resources.TryGetValue("Foreground", out object foreground);
-            ForegroundColour = (Color)foreground;
+            App.Current.Resources.TryGetValue("TextDark", out object textDark);
+            TextDark = (Color)textDark;
 
             // Postcode
             PostcodeRanges = PostcodeRangeDict.PostcodeRanges.Select(x => x.Key).ToList();
@@ -83,23 +83,11 @@ namespace MarketScout.Models
             {
                 PropertyTypes.Add(new Toggle()
                 {
-                    Margin = 5,
-
-                    FontAutoScalingEnabled = true,
-                    FontAttributes = FontAttributes.Bold,
-                    FontSize = 10,
-                    LineBreakMode = LineBreakMode.WordWrap,
                     Text = propertyType,
 
                     ImageSource = ImageSource.FromFile($"{propertyType.ToLower().Substring(0, 3)}48.png"),
 
                     ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
-
-                    BorderWidth = 5,
-
-                    BackgroundColor = PrimaryColour,
-                    BorderColor = PrimaryDarkColour,
-                    TextColor = ForegroundColour
                 });
             }
         }
@@ -110,23 +98,11 @@ namespace MarketScout.Models
             {
                 SearchTerms.Add(new Toggle()
                 {
-                    Margin = 5,
-
-                    FontAutoScalingEnabled = true,
-                    FontAttributes = FontAttributes.Bold,
-                    FontSize = 10,
-                    LineBreakMode = LineBreakMode.WordWrap,
                     Text = searchTerm,
 
                     ImageSource = ImageSource.FromFile($"{searchTerm.ToLower().Substring(0, 3)}48.png"),
 
                     ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
-
-                    BorderWidth = 5,
-
-                    BackgroundColor = PrimaryColour,
-                    BorderColor = PrimaryDarkColour,
-                    TextColor = ForegroundColour
                 });
             }
         }

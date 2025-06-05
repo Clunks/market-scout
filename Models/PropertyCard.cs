@@ -96,5 +96,15 @@ namespace MarketScout.Models
                 return Color.FromRgb(redValue, greenValue, 0);
             }
         }
+
+        public Color ScoreBorder
+        {
+            get
+            {
+                App.Current.Resources.TryGetValue("Foreground", out object foreground);
+
+                return App.Current.RequestedTheme == AppTheme.Light ? (Color)foreground : ScoreColor;
+            }
+        }
     }
 }

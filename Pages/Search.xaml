@@ -12,16 +12,10 @@
 
     <FlexLayout
         Direction="Column"
-        AlignItems="Stretch"
-        Wrap="NoWrap"
-        
-        BackgroundColor="{DynamicResource Background}"
+        Padding="10"
         >
         <Grid
-            FlexLayout.Grow="1"
-
-            
-            BackgroundColor="{DynamicResource Background}"
+            FlexLayout.Grow="0.75"
             >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="3*" />
@@ -29,201 +23,93 @@
             </Grid.ColumnDefinitions>
             <Entry
                 x:Name="Entry_postcode"
-                
                 Grid.Column="0"
-                
-                Margin="5"
-                
                 Placeholder="Enter a postcode"
-                
                 Focused="PostcodeFocused"
                 Unfocused="PostcodeUnfocused"
                 TextChanged="EditPostcode"
                 />
             <Picker
                 x:Name="Picker_postcode_range"
-                
                 Grid.Column="1"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding PostcodeRanges}"
-                
                 SelectedIndexChanged="EditPostcodeRange"
                 />
         </Grid>
         <FlexLayout
-            FlexLayout.Grow="1"
-            
-            Direction="Row"
-            AlignItems="Stretch"
-            Wrap="NoWrap"
-            
-            BackgroundColor="{DynamicResource Background}"
+            FlexLayout.Grow="0.75"
             >
             <Picker
                 x:Name="Picker_price_min"
-                
                 FlexLayout.Grow="3"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding PricesMin}"
-                
                 SelectedIndexChanged="EditPriceMin"
                 />
             <Picker
                 x:Name="Picker_price_max"
-                
                 FlexLayout.Grow="3"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding PricesMax}"
-                
                 SelectedIndexChanged="EditPriceMax"
                 />
             <Picker
                 x:Name="Picker_yield_min"
-                
                 FlexLayout.Grow="2"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding Yields}"
-                
                 SelectedIndexChanged="EditYieldMin"
                 />
         </FlexLayout>
         <FlexLayout
-            FlexLayout.Grow="1"
-            
-            Direction="Row"
-            AlignItems="Stretch"
-            Wrap="NoWrap"
-            
-            BackgroundColor="{DynamicResource Background}"
+            FlexLayout.Grow="0.75"
             >
             <Picker
                 x:Name="Picker_bedrooms_min"
-                
                 FlexLayout.Grow="1"
-                
-                Margin="5"
-                
                 ItemsSource ="{Binding BedroomsMin}"
-                
                 SelectedIndexChanged="EditBedroomMin"
                 />
             <Picker
                 x:Name="Picker_bedrooms_max"
-                
                 FlexLayout.Grow="1"
-                
-                Margin="5"
-                
                 ItemsSource ="{Binding BedroomsMax}"
-                
                 SelectedIndexChanged="EditBedroomMax"
                 />
             <Picker
                 x:Name="Picker_bathrooms_min"
-                
                 FlexLayout.Grow="1"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding BathroomsMin}"
-                
                 SelectedIndexChanged="EditBathroomMin"
                 />
             <Picker
                 x:Name="Picker_bathrooms_max"
-                
                 FlexLayout.Grow="1"
-                
-                Margin="5"
-                
                 ItemsSource="{Binding BathroomsMax}"
-                
                 SelectedIndexChanged="EditBathroomMax"
                 />
         </FlexLayout>
         <Label
+            Style="{DynamicResource label_search}"
             FlexLayout.Grow="0.5"
-            
-            Margin="5"
-            
-            HorizontalTextAlignment="Start"
-            VerticalTextAlignment="End"
-            FontAutoScalingEnabled="True"
-            FontAttributes="Bold"
-            FontSize="15"
-            LineBreakMode="NoWrap"
-
             Text="Property types:"
-            
-            BackgroundColor="{DynamicResource Background}"
-            TextColor="{DynamicResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_property_type"
-            
             FlexLayout.Grow="3"
-            Direction="Row"
-            JustifyContent="SpaceEvenly"
-            AlignItems="Stretch"
-            AlignContent="Stretch"
             Wrap="Wrap"
-            
-            BackgroundColor="{DynamicResource Background}"
             />
         <Label
+            Style="{DynamicResource label_search}"
             FlexLayout.Grow="0.5"
-            
-            Margin="5"
-            
-            HorizontalTextAlignment="Start"
-            VerticalTextAlignment="End"
-            FontAutoScalingEnabled="True"
-            FontAttributes="Bold"
-            FontSize="15"
-            LineBreakMode="NoWrap"
-            
             Text="Property search terms:"
-            
-            BackgroundColor="{DynamicResource Background}"
-            TextColor="{DynamicResource Foreground}"
             />
         <FlexLayout
             x:Name="Flex_search_terms"
-    
             FlexLayout.Grow="1.5"
-            Direction="Row"
-            JustifyContent="SpaceEvenly"
-            AlignItems="Stretch"
-            AlignContent="Stretch"
             Wrap="Wrap"
-            
-            BackgroundColor="{DynamicResource Background}"
             />
         <Button
             FlexLayout.Grow="1"
-            
-            Margin="5"
-            
-            FontAutoScalingEnabled="True"
-            FontAttributes="Bold"
-            FontSize="25"
             Text="Search"
-            
             Clicked="StartSearch"
-            
-            BorderWidth="5"
-            
-            BackgroundColor="{DynamicResource Primary}"
-            BorderColor="{DynamicResource PrimaryDark}"
-            TextColor="{DynamicResource Foreground}"
             />
     </FlexLayout>
 </ContentPage>
