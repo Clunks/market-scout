@@ -83,7 +83,85 @@
 
         <Setter Property="FontAutoScalingEnabled" Value="True"/>
         <Setter Property="FontAttributes" Value="Bold"/>
-        <Setter Property="FontSize" Value="12"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_left_l">
+        <Setter Property="HorizontalTextAlignment" Value="Start"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_left_m">
+        <Setter Property="HorizontalTextAlignment" Value="Start"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_left_s">
+        <Setter Property="HorizontalTextAlignment" Value="Start"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="9"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_center_l">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="13"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_center_m">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="LineBreakMode" Value="NoWrap"/>
+
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="TextColor" Value="{DynamicResource Foreground}"/>
+    </Style>
+
+    <Style TargetType="Label" x:Key="label_property_center_s">
+        <Setter Property="HorizontalTextAlignment" Value="Center"/>
+        <Setter Property="VerticalTextAlignment" Value="Center"/>
+
+        <Setter Property="FontAutoScalingEnabled" Value="True"/>
+        <Setter Property="FontAttributes" Value="Bold"/>
+        <Setter Property="FontSize" Value="9"/>
         <Setter Property="LineBreakMode" Value="NoWrap"/>
 
         <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
@@ -91,13 +169,11 @@
     </Style>
 
     <Style TargetType="Button">
-        <Setter Property="Margin" Value="2.5,5"/>
-        
         <Setter Property="FontAutoScalingEnabled" Value="True"/>
         <Setter Property="FontAttributes" Value="Bold"/>
         <Setter Property="FontSize" Value="25"/>
 
-        <Setter Property="BorderWidth" Value="5"/>
+        <Setter Property="BorderWidth" Value="3"/>
 
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="BorderColor" Value="{DynamicResource PrimaryDark}"/>
@@ -112,25 +188,19 @@
         <Setter Property="FontSize" Value="10"/>
         <Setter Property="LineBreakMode" Value="WordWrap"/>
 
-        <Setter Property="BorderWidth" Value="5"/>
+        <Setter Property="BorderWidth" Value="3"/>
 
         <Setter Property="BackgroundColor" Value="{DynamicResource Primary}"/>
         <Setter Property="BorderColor" Value="{DynamicResource PrimaryDark}"/>
         <Setter Property="TextColor" Value="{DynamicResource TextDark}"/>
     </Style>
 
-    <!--<Style TargetType="CollectionView">
+    <Style TargetType="CollectionView">
         <Setter Property="RemainingItemsThreshold" Value="5"/>
         <Setter Property="ItemSizingStrategy" Value="MeasureFirstItem"/>
         <Setter Property="SelectionMode" Value="Single"/>
 
         <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
-    </Style>-->
-
-    <Style TargetType="LinearItemsLayout">
-        <Setter Property="ItemSpacing" Value="0"/>
-        <Setter Property="SnapPointsType" Value="Mandatory"/>
-        <Setter Property="SnapPointsAlignment" Value="Start"/>
     </Style>
 
     <Style TargetType="SwipeView">
@@ -138,21 +208,41 @@
         <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
     </Style>
 
-    <!--<Style TargetType="SwipeItems">
-        <Setter Property="Mode" Value="Execute"/>
-        <Setter Property="SwipeBehaviorOnInvoked" Value="Close"/>
-    </Style>-->
-
-    <!--<Style TargetType="Image">
+    <Style TargetType="Image">
         <Setter Property="Aspect" Value="AspectFill"/>
         <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
     </Style>
 
     <Style TargetType="Border">
         <Setter Property="Padding" Value="5"/>
-        <Setter Property="Stroke" Value="{DynamicResource Foreground}"/>
+        <Setter Property="Stroke" Value="{DynamicResource Primary}"/>
         <Setter Property="StrokeThickness" Value="2"/>
         <Setter Property="StrokeShape" Value="RoundRectangle 10,10,10,10"/>
         <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
-    </Style>-->
+    </Style>
+
+    <Style TargetType="StackLayout">
+        <Setter Property="Orientation" Value="Vertical"/>
+        <Setter Property="Spacing" Value="10"/>
+        <Setter Property="Padding" Value="10"/>
+        
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+    </Style>
+
+    <Style TargetType="CarouselView">
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+    </Style>
+
+    <Style TargetType="ImageButton">
+        <Setter Property="Aspect" Value="AspectFill"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+    </Style>
+
+    <Style TargetType="IndicatorView">
+        <Setter Property="Margin" Value="5"/>
+        <Setter Property="HorizontalOptions" Value="Center"/>
+        <Setter Property="BackgroundColor" Value="{DynamicResource Background}"/>
+        <Setter Property="IndicatorColor" Value="{DynamicResource Midground}"/>
+        <Setter Property="SelectedIndicatorColor" Value="{DynamicResource Primary}"/>
+    </Style>
 </ResourceDictionary>

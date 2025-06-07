@@ -1,4 +1,5 @@
 using MarketScout.Models;
+using System.Collections;
 
 namespace MarketScout.Pages;
 
@@ -37,5 +38,18 @@ public partial class Property : ContentPage
     private void Enlargeimage(object sender, EventArgs e)
     {
         //open image in large view
+    }
+
+    private void TopScrolled(object sender, ScrolledEventArgs e)
+    {
+        double gridTop = Grid_static.Bounds.Top - 10;
+
+        if (Top_scroll.ScrollY - gridTop > 0)
+        {
+            Top_scroll.ScrollToAsync(0, gridTop, false);
+
+            //Top_scroll.IsEnabled = false;
+            //Property_page.ClearLogicalChildren();
+        }
     }
 }

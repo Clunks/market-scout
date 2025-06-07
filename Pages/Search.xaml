@@ -108,6 +108,7 @@
             />
         <Button
             FlexLayout.Grow="1"
+            Margin="2.5,5"
             Text="Search"
             Clicked="StartSearch"
             />

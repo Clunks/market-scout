@@ -18,6 +18,8 @@
         <CollectionView.ItemsLayout>
             <LinearItemsLayout
                 Orientation="Vertical"
+                SnapPointsType="Mandatory"
+                SnapPointsAlignment="Start"
                 />
         </CollectionView.ItemsLayout>
         <CollectionView.EmptyView>
@@ -49,7 +51,7 @@
                             <SwipeItem
                                 Text="Delete"
                                 IconImageSource="recycle_bin.png"
-                                BackgroundColor="Red"
+                                BackgroundColor="{DynamicResource Background}"
                                 Invoked="DeleteItem"
                                 />
                         </SwipeItems>
@@ -62,12 +64,11 @@
                             <SwipeItem
                                 Text="Bookmark"
                                 IconImageSource="icon_bookmarks.png"
-                                BackgroundColor="Goldenrod"
+                                BackgroundColor="{DynamicResource Background}"
                                 Invoked="BookmarkItem"
                                 />
                         </SwipeItems>
                     </SwipeView.RightItems>
-                    <!--<Frame></Frame>-->
                     <Grid>
                         <Grid.GestureRecognizers>
                             <TapGestureRecognizer
@@ -84,73 +85,73 @@
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto" />
                             <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
-                            <RowDefinition Height="Auto" />
                             <RowDefinition Height="20" />
                         </Grid.RowDefinitions>
-                        <Image
-                            x:Name="Image"
-                            Grid.Column="0"
-                            Grid.Row="0"
-                            Grid.ColumnSpan="2"
-                            Grid.RowSpan="5"
-                            Aspect="AspectFill"
-                            />
-                        <Label
-                            Style="{DynamicResource label_plist}"
-                            Grid.Column="2"
-                            Grid.Row="0"
-                            Grid.ColumnSpan="2"
-                            LineBreakMode="TailTruncation"
-                            Text="{Binding Address}"
-                            />
-                        <Label
-                            Style="{DynamicResource label_plist}"
-                            Grid.Column="2"
-                            Grid.Row="1"
-                            Grid.ColumnSpan="2"
-                            FontAttributes="None"
-                            Text="{Binding PropertyType}"
-                            />
-                        <Label
-                            Style="{DynamicResource label_plist}"
-                            Grid.Column="2"
-                            Grid.Row="2"
-                            Grid.ColumnSpan="2"
-                            Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
-                            />
-                        <Label
-                            Style="{DynamicResource label_plist}"
-                            Grid.Column="2"
-                            Grid.Row="3"
-                            Grid.ColumnSpan="2"
-                            FontAttributes="None"
-                            FontSize="10"
-                            LineBreakMode="TailTruncation"
-                            MaxLines="3"
-                            Text="{Binding Description}"
-                            />
-                        <Label
-                            Style="{DynamicResource label_plist}"
-                            Grid.Column="2"
-                            Grid.Row="4"
-                            Grid.ColumnSpan="2"
-                            FontSize="10"
-                            Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
-                            />
                         <Border
                             Grid.Column="0"
-                            Grid.Row="5"
+                            Grid.Row="0"
+                            Grid.ColumnSpan="2"
+                            
+                            Padding="0"
+                            StrokeThickness="0"
+                            >
+                            <Image
+                                x:Name="Image"
+                                Source="{Binding Images[0]}"
+                                />
+                        </Border>
+                        <Border
+                            Grid.Column="2"
+                            Grid.Row="0"
+                            Grid.ColumnSpan="2"
                             >
                             <Grid>
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        NumberOfTapsRequired="1"
-                                        Tapped="ViewProperty"
-                                        />
-                                </Grid.GestureRecognizers>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+                                <Label
+                                    Style="{DynamicResource label_plist}"
+                                    Grid.Row="0"
+                                    LineBreakMode="TailTruncation"
+                                    Text="{Binding Address}"
+                                    />
+                                <Label
+                                    Style="{DynamicResource label_plist}"
+                                    Grid.Row="1"
+                                    FontAttributes="None"
+                                    Text="{Binding PropertyType}"
+                                    />
+                                <Label
+                                    Style="{DynamicResource label_plist}"
+                                    Grid.Row="2"
+                                    Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
+                                    />
+                                <Label
+                                    Style="{DynamicResource label_plist}"
+                                    Grid.Row="3"
+                                    FontAttributes="None"
+                                    FontSize="10"
+                                    LineBreakMode="TailTruncation"
+                                    MaxLines="3"
+                                    Text="{Binding Description}"
+                                    />
+                                <Label
+                                    Style="{DynamicResource label_plist}"
+                                    Grid.Row="4"
+                                    FontSize="10"
+                                    Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
+                                    />
+                            </Grid>
+                        </Border>
+                        <Border
+                            Grid.Column="0"
+                            Grid.Row="1"
+                            >
+                            <Grid>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
@@ -169,15 +170,9 @@
                         </Border>
                         <Border
                             Grid.Column="1"
-                            Grid.Row="5"
+                            Grid.Row="1"
                             >
                             <Grid>
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        NumberOfTapsRequired="1"
-                                        Tapped="ViewProperty"
-                                        />
-                                </Grid.GestureRecognizers>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
@@ -196,15 +191,9 @@
                         </Border>
                         <Border
                             Grid.Column="2"
-                            Grid.Row="5"
+                            Grid.Row="1"
                             >
                             <Grid>
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        NumberOfTapsRequired="1"
-                                        Tapped="ViewProperty"
-                                        />
-                                </Grid.GestureRecognizers>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
@@ -223,19 +212,13 @@
                         </Border>
                         <Border
                             Grid.Column="3"
-                            Grid.Row="5"
-                            Stroke="{Binding ScoreBorder}"
+                            Grid.Row="1"
+                            Stroke="{Binding ScoreColor}"
                             BackgroundColor="{Binding ScoreColor}"
                             >
                             <Grid
                                 BackgroundColor="{Binding ScoreColor}"
                                 >
-                                <Grid.GestureRecognizers>
-                                    <TapGestureRecognizer
-                                        NumberOfTapsRequired="1"
-                                        Tapped="ViewProperty"
-                                        />
-                                </Grid.GestureRecognizers>
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
@@ -258,13 +241,12 @@
                         </Border>
                         <Border
                             Grid.Column="0"
-                            Grid.Row="6"
+                            Grid.Row="2"
                             Grid.ColumnSpan="4"
-                            Stroke="{DynamicResource Primary}"
-                            StrokeThickness="4"
+                            Padding="0,0,0,4"
+                            StrokeThickness="3"
                             StrokeShape="Line 1000,0"
                             VerticalOptions="Center"
-                            BackgroundColor="{DynamicResource Background}"
                             />
                     </Grid>
                 </SwipeView>
