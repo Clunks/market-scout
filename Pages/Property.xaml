@@ -8,6 +8,10 @@
              
              xmlns:Models="clr-namespace:MarketScout.Models"
              x:DataType="Models:PropertyCard"
+             
+             xmlns:Views="clr-namespace:MarketScout.Views"
+             
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
              >
     
     <!--
@@ -25,420 +29,51 @@
     -->
     <ScrollView
         x:Name="Top_scroll"
+        VerticalScrollBarVisibility="Never"
         Scrolled="TopScrolled">
-    <StackLayout
-        x:Name="Stack_top">
-        <Border
-            x:Name="Border_images"
-            Padding="0"
-            StrokeThickness="0"
-            >
-            <CarouselView
-                x:Name="Carousel_images"
-                ItemsSource="{Binding Images}"
-                IndicatorView="Indicator"
-                >
-                <CarouselView.ItemsLayout>
-                    <LinearItemsLayout
-                        Orientation="Horizontal"
-                        SnapPointsType="Mandatory"
-                        SnapPointsAlignment="Center"
-                        />
-                </CarouselView.ItemsLayout>
-                <CarouselView.EmptyView>
-                    <ContentView>
-                        <!--add empty view / loading template-->
-                    </ContentView>
-                </CarouselView.EmptyView>
-                <CarouselView.ItemTemplate>
-                    <DataTemplate x:DataType="x:String">
-                        <ImageButton
-                            Source="{Binding .}"
-                            HeightRequest="225"
-                            Clicked="Enlargeimage"
-                            />
-                    </DataTemplate>
-                </CarouselView.ItemTemplate>
-            </CarouselView>
-        </Border>
-        <IndicatorView
-            x:Name="Indicator"
-            />
-        <Grid 
-            x:Name="Grid_static"
-            >
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="7*" />
-                <ColumnDefinition Width="3*" />
-            </Grid.ColumnDefinitions>
+        <StackLayout
+            x:Name="Stack_top"
+            Padding="0,10"
+            Spacing="0">
             <Border
-                Grid.Column="0"
-                >
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                    </Grid.RowDefinitions>
-                    <Label
-                        Style="{DynamicResource label_property_left_l}"
-                        Grid.Row="0"
-                        Text="{Binding Address}"
-                        />
-                    <Label
-                        Style="{DynamicResource label_property_left_l}"
-                        Grid.Row="1"
-                        Text="{Binding ListPrice, StringFormat='List Price: {0:C0}'}"
-                        />
-                </Grid>
-            </Border>
-            <Border
-                Grid.Column="1"
-                Stroke="{Binding ScoreBorder}"
-                BackgroundColor="{Binding ScoreColor}"
-                >
-                <Grid
-                    BackgroundColor="{Binding ScoreColor}"
-                    >
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto" />
-                        <RowDefinition Height="Auto" />
-                    </Grid.RowDefinitions>
-                    <Label
-                        Style="{DynamicResource label_property_center_l}"
-                        Grid.Row="0"
-                        Text="Our Rating:"
-                        BackgroundColor="{Binding ScoreColor}"
-                        TextColor="{DynamicResource TextDark}"
-                        />
-                    <Label
-                        Style="{DynamicResource label_property_center_l}"
-                        Grid.Row="1"
-                        Text="{Binding Score, StringFormat='{0}/100'}"
-                        BackgroundColor="{Binding ScoreColor}"
-                        TextColor="{DynamicResource TextDark}"
-                        />
-                </Grid>
-            </Border>
-        </Grid>
-        <ScrollView
-            x:Name="Bottom_scroll"
-            VerticalOptions="FillAndExpand"
-            >
-            <StackLayout
+                x:Name="Border_images"
                 Padding="0"
+                Margin="10,0,10,10"
+                StrokeThickness="0"
                 >
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Border
-                        Grid.Column="0"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Average Sale:"
+                <CarouselView
+                    x:Name="Carousel_images"
+                    ItemsSource="{Binding Images}"
+                    IndicatorView="Indicator"
+                    >
+                    <CarouselView.ItemsLayout>
+                        <LinearItemsLayout
+                            Orientation="Horizontal"
+                            SnapPointsType="Mandatory"
+                            SnapPointsAlignment="Center"
+                            />
+                    </CarouselView.ItemsLayout>
+                    <CarouselView.EmptyView>
+                        <ContentView>
+                            <!--add empty view / loading template-->
+                        </ContentView>
+                    </CarouselView.EmptyView>
+                    <CarouselView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <ImageButton
+                                Source="{Binding .}"
+                                HeightRequest="225"
+                                Clicked="Enlargeimage"
                                 />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="1"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Discount:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding SalesDiscount, StringFormat='{0:P1}'}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="2"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Average Rent:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="3"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Expected Yeild:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
-                                />
-                        </Grid>
-                    </Border>
-                </Grid>
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Border
-                        Grid.Column="0"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="0"
-                                Text="Property Type:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="1"
-                                Text="{Binding PropertyType}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="1"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="0"
-                                Text="Bedrooms:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="1"
-                                Text="{Binding Bedrooms}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="2"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="0"
-                                Text="Bathrooms:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="1"
-                                Text="{Binding Bathrooms}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="3"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="0"
-                                Text="Size:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="1"
-                                Text="{Binding Size, StringFormat='{0} Sqmt'}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="4"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="0"
-                                Text="Tenure:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_s}"
-                                Grid.Row="1"
-                                Text="{Binding Tenure}"
-                                />
-                        </Grid>
-                    </Border>
-                </Grid>
-                <!--key features-->
-                <Label
-                    Style="{DynamicResource label_property_left_m}"
-                    x:Name="Label_description"
-                
-                    FontAttributes="None"
-                    LineBreakMode="WordWrap"
-                    MaxLines="-1"
-                
-                    Text="{Binding Description}"
-                    />
-                <Button
-                    x:Name="Button_show_more"
-                    FontSize="20"
-                    Text="Show More"
-                    Clicked="ShowMoreDescription"
-                    />
-                <Grid>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Border
-                        Grid.Column="0"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Council Tax:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding CouncilTaxBand}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="1"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Parking:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding Parking}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="2"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Garden:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding Garden}"
-                                />
-                        </Grid>
-                    </Border>
-                    <Border
-                        Grid.Column="3"
-                        >
-                        <Grid>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="0"
-                                Text="Accessibility:"
-                                />
-                            <Label
-                                Style="{DynamicResource label_property_center_m}"
-                                Grid.Row="1"
-                                Text="{Binding Accessibility}"
-                                />
-                        </Grid>
-                    </Border>
-                </Grid>
-                <!--map plugin-->
-                <!--epc rating-->
-                <!--our score-->
-                <!--plot size-->
-                <!--house size-->
-            </StackLayout>
-        </ScrollView>
-    </StackLayout>
+                        </DataTemplate>
+                    </CarouselView.ItemTemplate>
+                </CarouselView>
+            </Border>
+            <IndicatorView
+                x:Name="Indicator"
+                />
+            <Views:PropertyBase
+                x:Name="Property_base"/>
+        </StackLayout>
     </ScrollView>
 </ContentPage>

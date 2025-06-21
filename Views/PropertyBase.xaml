@@ -1,0 +1,399 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             
+             x:Class="MarketScout.Views.PropertyBase"
+             
+             x:Name="Property_base"
+             
+             xmlns:Models="clr-namespace:MarketScout.Models"
+             x:DataType="Models:PropertyCard"
+             
+             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
+             >
+
+    <StackLayout
+        x:Name="Stack_top"
+        >
+        <Grid 
+            x:Name="Grid_static"
+            >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="7*" />
+                <ColumnDefinition Width="3*" />
+            </Grid.ColumnDefinitions>
+            <Border
+                Grid.Column="0"
+                >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Label
+                        Style="{DynamicResource label_property_left_l}"
+                        Grid.Row="0"
+                        Text="{Binding Address}"
+                        />
+                    <Label
+                        Style="{DynamicResource label_property_left_l}"
+                        Grid.Row="1"
+                        Text="{Binding ListPrice, StringFormat='List Price: {0:C0}'}"
+                        />
+                </Grid>
+            </Border>
+            <Border
+                Grid.Column="1"
+                Stroke="{Binding ScoreBorder}"
+                BackgroundColor="{Binding ScoreColor}"
+                >
+                <Grid
+                    BackgroundColor="{Binding ScoreColor}"
+                    >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+                    <Label
+                        Style="{DynamicResource label_property_center_l}"
+                        Grid.Row="0"
+                        Text="Our Rating:"
+                        BackgroundColor="{Binding ScoreColor}"
+                        TextColor="{DynamicResource TextDark}"
+                        />
+                    <Label
+                    Style="{DynamicResource label_property_center_l}"
+                        Grid.Row="1"
+                        Text="{Binding Score, StringFormat='{0}/100'}"
+                        BackgroundColor="{Binding ScoreColor}"
+                        TextColor="{DynamicResource TextDark}"
+                        />
+                </Grid>
+            </Border>
+        </Grid>
+        <ScrollView
+            x:Name="Bottom_scroll"
+            VerticalScrollBarVisibility="Never"
+            VerticalOptions="FillAndExpand"
+            Scrolled="BottomScrolled"
+            >
+            <StackLayout
+                Padding="0"
+                >
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Grid.Column="0"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Average Sale:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Discount:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding SalesDiscount, StringFormat='{0:P1}'}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Average Rent:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="3"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Expected Yeild:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
+                                />
+                        </Grid>
+                    </Border>
+                </Grid>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Grid.Column="0"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="0"
+                                Text="Property Type:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="1"
+                                Text="{Binding PropertyType}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="0"
+                                Text="Bedrooms:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="1"
+                                Text="{Binding Bedrooms}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="0"
+                                Text="Bathrooms:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="1"
+                                Text="{Binding Bathrooms}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="3"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="0"
+                                Text="Size:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="1"
+                                Text="{Binding Size, StringFormat='{0} Sqmt'}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="4"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="0"
+                                Text="Tenure:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_s}"
+                                Grid.Row="1"
+                                Text="{Binding Tenure}"
+                                />
+                        </Grid>
+                    </Border>
+                </Grid>
+                <!--key features-->
+                <Label
+                    Style="{DynamicResource label_property_left_m}"
+                    x:Name="Label_description"
+            
+                    FontAttributes="None"
+                    LineBreakMode="WordWrap"
+                    MaxLines="5"
+            
+                    Text="{Binding Description}"
+                    />
+                <Button
+                    x:Name="Button_show_more"
+                    FontSize="20"
+                    Text="Show More"
+                    Clicked="ShowMoreDescription"
+                    />
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Grid.Column="0"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Council Tax:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding CouncilTaxBand}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="1"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Parking:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding Parking}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="2"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Garden:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding Garden}"
+                                />
+                        </Grid>
+                    </Border>
+                    <Border
+                        Grid.Column="3"
+                        >
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="0"
+                                Text="Accessibility:"
+                                />
+                            <Label
+                                Style="{DynamicResource label_property_center_m}"
+                                Grid.Row="1"
+                                Text="{Binding Accessibility}"
+                                />
+                        </Grid>
+                    </Border>
+                </Grid>
+                <!--<maps:Map
+                x:Name="Map_property"
+                />-->
+                <!--map plugin-->
+                <!--epc rating-->
+                <!--our score-->
+                <!--plot size-->
+                <!--house size-->
+            </StackLayout>
+        </ScrollView>
+    </StackLayout>
+</ContentView>

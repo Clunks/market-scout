@@ -228,8 +228,15 @@ public partial class Search : ContentPage
         }
     }
 
-    private void StartSearch(object sender, EventArgs args)
+    private async void StartSearch(object sender, EventArgs args)
     {
+        //Check search validity
+        if (string.IsNullOrEmpty(searchParams.postcode))
+        {
+            DisplayAlert("Invalid Postcode", "Please enter a valid postcode.", "OK");
+            return;
+        }
+
         Shell.Current.GoToAsync("//TabBar/Properties", new ShellNavigationQueryParameters { { nameof(SearchParams), searchParams } });
     }
     #endregion

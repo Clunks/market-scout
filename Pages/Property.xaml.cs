@@ -1,11 +1,20 @@
 using MarketScout.Models;
+using MarketScout.Views;
+using Microsoft.Maui.Maps;
 using System.Collections;
+using Map = Microsoft.Maui.Controls.Maps.Map;
 
 namespace MarketScout.Pages;
 
 public partial class Property : ContentPage
 {
     PropertyCard propertyDetails { get; set; }
+
+    ScrollView FullView { get; set; }
+
+    PropertyBase FullViewPropertyBase { get; set; }
+
+    PropertyBase PartialView { get; set; }
 
     public Property()
 	{
@@ -19,20 +28,19 @@ public partial class Property : ContentPage
         InitializeComponent();
 
         BindingContext = propertyDetails;
-    }
 
-    private void ShowMoreDescription(object sender, EventArgs e)
-    {
-        if (Label_description.MaxLines > 0)
-        {
-            Label_description.MaxLines = -1;
-            Button_show_more.Text = "Show Less";
-        }
-        else
-        {
-            Label_description.MaxLines = 5;
-            Button_show_more.Text = "Show More";
-        }
+        FullView = Top_scroll;
+
+        FullViewPropertyBase = Property_base;
+
+        PartialView = new PropertyBase();
+
+        //Map_property = new Map(new MapSpan
+        //(
+        //    new Location(36.9628066, -122.0194722),
+        //    0.01,
+        //    0.01
+        //));
     }
 
     private void Enlargeimage(object sender, EventArgs e)
@@ -42,14 +50,24 @@ public partial class Property : ContentPage
 
     private void TopScrolled(object sender, ScrolledEventArgs e)
     {
-        double gridTop = Grid_static.Bounds.Top - 10;
+        double gridTop = Property_base.Bounds.Top;
 
         if (Top_scroll.ScrollY - gridTop > 0)
         {
             Top_scroll.ScrollToAsync(0, gridTop, false);
 
-            //Top_scroll.IsEnabled = false;
-            //Property_page.ClearLogicalChildren();
+            Property_page.Content = PartialView;
         }
+    }
+
+    public void ShowFull()
+    {
+        Property_page.Content = FullView;
+    }
+
+    public void ShowMoreDescription(object sender, EventArgs e)
+    {
+        if (PartialView.Parent == null) PartialView.ShowMoreDescription(sender, e);
+        if (FullView.Parent == null) FullViewPropertyBase.ShowMoreDescription(sender, e);
     }
 }

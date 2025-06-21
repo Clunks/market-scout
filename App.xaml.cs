@@ -1,5 +1,7 @@
 ﻿using MarketScout.Models;
 using MarketScout.Resources.Themes;
+using Newtonsoft.Json;
+using System.Threading.Tasks;
 
 namespace MarketScout
 {
@@ -10,6 +12,13 @@ namespace MarketScout
             Application.Current.RequestedThemeChanged += (s, a) => ThemeChange();
 
             ThemeChange();
+
+            string fileName = System.IO.Path.Combine(FileSystem.Current.AppDataDirectory, "Bookmarks.txt");
+
+            if (File.Exists(fileName))
+            {
+                File.Delete(fileName);
+            }
 
             InitializeComponent();
 

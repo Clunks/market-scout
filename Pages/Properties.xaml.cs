@@ -1,10 +1,13 @@
 using MarketScout.Models;
 using System.Collections.ObjectModel;
+using static PropertyData.ProviderA;
 
 namespace MarketScout.Pages;
 
 public partial class Properties : ContentPage, IQueryAttributable
 {
+    SearchParams searchParams { get; set; }
+
     public Properties()
     {
         InitializeComponent();
@@ -14,12 +17,23 @@ public partial class Properties : ContentPage, IQueryAttributable
     {
         if (query.ContainsKey(nameof(SearchParams)))
         {
-            SearchParams searchParams = (SearchParams)query[nameof(SearchParams)];
+            searchParams = (SearchParams)query[nameof(SearchParams)];
 
-            //do search async
+            string areacodetype = SearchProperties();
 
             Property_list.LoadProperties(temp());
         }
+    }
+
+    public string SearchProperties()
+    {
+        AreaCode areaCode = GetPropertyCode(searchParams.postcode);
+
+        GetPropertyData($"{areaCode.type}%5E{areaCode.id}");
+
+        return areaCode.type;
+
+        //"{TYPE}%5E{CODE}"
     }
 
     #region DELETE

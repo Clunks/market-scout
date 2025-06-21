@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             
+
              x:Class="MarketScout.Pages.Search"
              
              xmlns:Models="clr-namespace:MarketScout.Models"
@@ -13,6 +13,8 @@
     <FlexLayout
         Direction="Column"
         Padding="10"
+        
+        
         >
         <Grid
             FlexLayout.Grow="0.75"

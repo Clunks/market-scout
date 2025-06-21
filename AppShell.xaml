@@ -13,7 +13,10 @@
     Shell.TabBarTitleColor="{DynamicResource Primary}"
     Shell.TabBarForegroundColor="{DynamicResource Primary}"
     Shell.TabBarUnselectedColor="{DynamicResource Foreground}"
+    
+    Loaded="Shell_Loaded"
     >
+    
     <TabBar
         x:Name="TabBar"
         Route="TabBar"

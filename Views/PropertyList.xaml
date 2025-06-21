@@ -43,7 +43,7 @@
             x:DataType="Models:PropertyCard"
             >
                 <SwipeView>
-                    <SwipeView.LeftItems>
+                    <!--<SwipeView.LeftItems>
                         <SwipeItems
                             Mode="Execute"
                             SwipeBehaviorOnInvoked="Close"
@@ -55,7 +55,7 @@
                                 Invoked="DeleteItem"
                                 />
                         </SwipeItems>
-                    </SwipeView.LeftItems>
+                    </SwipeView.LeftItems>-->
                     <SwipeView.RightItems>
                         <SwipeItems
                             Mode="Execute"

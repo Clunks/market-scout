@@ -1,6 +1,10 @@
 using MarketScout.Models;
 using MarketScout.Pages;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
+using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace MarketScout.Views;
 
@@ -8,13 +12,17 @@ public partial class PropertyList : ContentView
 {
     ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
+    bool fetch = true;
+
     public PropertyList()
     {
         InitializeComponent();
     }
 
-    public void LoadProperties(ObservableCollection<PropertyCard> propertiesInput)
+    public void LoadProperties(ObservableCollection<PropertyCard> propertiesInput, bool fetchData = true)
 	{
+        fetch = fetchData;
+
         properties = propertiesInput;
 
         Collection_properties.ItemsSource = properties;
@@ -131,6 +139,7 @@ public partial class PropertyList : ContentView
 
     private void FetchNextData(object sender, EventArgs e)
     {
+        if (!fetch) return;
         if (properties.Count == 0) return;
         
         Random r = new Random();
@@ -189,7 +198,20 @@ public partial class PropertyList : ContentView
 
     private void BookmarkItem(object sender, EventArgs e)
     {
+        List<string> bookmarks = new List<string>();
 
+        string fileName = System.IO.Path.Combine(FileSystem.Current.AppDataDirectory, "Bookmarks.txt");
+
+        if (File.Exists(fileName))
+        {
+            bookmarks = File.ReadAllLines(fileName).ToList();
+        }
+
+        bookmarks.Add(JsonConvert.SerializeObject((PropertyCard)Collection_properties.SelectedItem));
+
+        StreamWriter file = new StreamWriter(fileName);
+
+        File.WriteAllLines(fileName, bookmarks.ToArray());
     }
 
     private void ViewProperty(object sender, TappedEventArgs args)

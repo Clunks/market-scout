@@ -5,10 +5,14 @@
              x:Class="MarketScout.Pages.Bookmarks"
              
              xmlns:Views="clr-namespace:MarketScout.Views"
+             
+             Appearing="Page_selected"
              >
 
     <Views:PropertyList
         x:Name="Property_list"
+        
+        Padding="10"
         
         BackgroundColor="{DynamicResource Background}"
         >

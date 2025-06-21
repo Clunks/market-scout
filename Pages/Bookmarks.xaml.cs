@@ -1,5 +1,7 @@
 using MarketScout.Models;
+using Newtonsoft.Json;
 using System.Collections.ObjectModel;
+using System.Reflection.PortableExecutable;
 
 namespace MarketScout.Pages;
 
@@ -8,10 +10,6 @@ public partial class Bookmarks : ContentPage
     public Bookmarks()
 	{
 		InitializeComponent();
-
-        //retrieve bookmarked properties from the database
-
-        Property_list.LoadProperties(temp());
     }
 
     #region DELETE
@@ -122,60 +120,19 @@ public partial class Bookmarks : ContentPage
         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXkpDyDWHVDC1udqwYFtNSiHE8FL4mWC8iSQ&s",
         "https://property-images-uk.s3.eu-west-2.amazonaws.com/i/3ba1a256af433a56e8d091c4e0a856ef.jpg"
     };
+    #endregion
 
-    // TODO: delete this
-    public ObservableCollection<PropertyCard> temp()
+    private void Page_selected(object sender, EventArgs e)
     {
         ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
-        Random r = new Random();
+        string fileName = System.IO.Path.Combine(FileSystem.Current.AppDataDirectory, "Bookmarks.txt");
 
-        for (int i = 0; i < 10; i++)
+        if (File.Exists(fileName))
         {
-
-            PropertyCard propertyCard = new PropertyCard
-            {
-                //
-                Address = new string[] { "High Street, London, SW1A 1AA", "Market Road, Manchester, M1 2AB", "Queen's Avenue, Birmingham, B1 3CD", "King Street, Leeds, LS2 8LT", "Victoria Road, Bristol, BS1 4DJ", "Park Lane, Nottingham, NG1 5XY", "Church Street, Sheffield, S1 2GH", "Bridge Road, Liverpool, L1 1AA", "Oxford Street, Cambridge, CB2 3RF", "Grove Lane, Edinburgh, EH1 1ZZ", "London Road, Glasgow, G1 2AA", "Mill Street, Cardiff, CF10 1BT", "Station Road, Newcastle, NE1 4AL", "Green Street, Leicester, LE1 3HB", "Castle Street, Southampton, SO14 2NW", "Chapel Hill, Oxford, OX1 2JD", "Regent Road, Plymouth, PL1 5BE", "Albert Street, Derby, DE1 2HG", "Western Avenue, Coventry, CV1 3WE", "Manor Road, Reading, RG1 4QX", "College Street, Hull, HU1 1UZ", "Duke Street, Luton, LU1 5AT", "Station Approach, Slough, SL1 1NE", "The Crescent, Milton Keynes, MK9 1AX", "Victoria Parade, Bournemouth, BH1 1SB", "North Street, Swansea, SA1 3LH", "Park View, Wolverhampton, WV1 2QD", "Main Street, York, YO1 6DA", "Crown Lane, Lancaster, LA1 4HZ", "Eastgate, Chester, CH1 1EA", "Newmarket Road, Norwich, NR1 3DJ", "West End, Dundee, DD1 4EB", "The Avenue, Inverness, IV2 3HQ", "Town Street, Bath, BA1 2JL", "Kingsway, Aberdeen, AB10 1UR", "South Road, Blackpool, FY1 5DB", "Union Street, Wrexham, LL11 1RS", "Forth Avenue, Stirling, FK8 1AR", "Hilltop Close, Chelmsford, CM1 1AP", "Elm Road, Maidstone, ME14 1RN", "Birch Street, Ipswich, IP1 1HB", "Meadow Lane, Watford, WD17 2HN", "Riverside Walk, Guildford, GU1 3AD", "Redhill Way, Exeter, EX1 2FP", "Willow Drive, Northampton, NN1 3AD", "Cedar Avenue, Doncaster, DN1 2EF", "Lime Street, Carlisle, CA1 1RP", "Oak Crescent, Poole, BH15 1LR", "Aspen Close, Hastings, TN34 1JJ", "Sycamore Road, Dover, CT16 1QD" }[r.Next(49)],
-                PropertyType = new string[] { "Detached", "Semi-detached", "Terraced", "End-terrace", "Flat", "Maisonette", "Bungalow", "Cottage", "Townhouse", "Converted Flat", "Studio", "Penthouse", "Duplex", "Park Home", "Live/Work Unit", "Houseboat" }[r.Next(15)],
-                StationDist = r.Next(16) + ((decimal)r.Next(10) / 10),
-                Description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer posuere bibendum faucibus. Sed scelerisque pharetra justo, a ornare risus malesuada quis. Morbi malesuada dictum volutpat. Curabitur nec elit vel libero pulvinar efficitur nec sed turpis. Ut volutpat eleifend arcu, vitae accumsan sapien tincidunt eget. Nam hendrerit dolor at nulla aliquam, sit amet venenatis neque accumsan. Phasellus sodales dapibus tortor, id porttitor est porttitor volutpat. Proin varius efficitur quam. Phasellus vulputate, nibh vitae congue finibus, est dolor molestie lorem, id interdum tortor dolor id lorem. Vestibulum molestie convallis ligula non ultrices. Praesent rhoncus, massa sit amet molestie tristique, odio ante dapibus purus, sed euismod neque elit quis orci. Pellentesque eu tortor nec neque dignissim cursus. Curabitur convallis consequat nibh, sed scelerisque sapien posuere ullamcorper. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Nullam in nulla at nisi cursus faucibus. Donec sed viverra est, nec sodales nunc. Aliquam pretium nibh ut consequat vestibulum. Orci varius natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Morbi hendrerit ut tortor eget eleifend. Duis euismod, eros nec scelerisque cursus, ipsum erat vehicula felis, sit amet dictum dolor est vitae mauris. Nullam porttitor elit magna, vel malesuada ligula viverra in. Duis ullamcorper libero pellentesque arcu bibendum porta. Cras nec pharetra mi. Maecenas arcu lorem, faucibus id mauris quis, aliquam blandit dui. Pellentesque vel ante hendrerit quam ullamcorper vestibulum sit amet vel turpis. Fusce tellus nibh, tincidunt sed rutrum dignissim, commodo ac justo. Suspendisse potenti. Maecenas fermentum in libero nec porttitor. Donec tristique id enim a rhoncus. Etiam semper fringilla nisl in dictum. Integer congue nunc vitae tempor egestas. Sed id ullamcorper tortor. In nec erat non nisl bibendum blandit. Nam id rutrum ante, ut pretium elit. Sed eu lectus vitae justo viverra finibus in vel dolor. Maecenas accumsan justo vel aliquam suscipit. Sed a libero vitae leo tempus mattis quis efficitur purus. Donec sed erat eget nibh dapibus ultrices. Nullam semper porttitor erat eget consectetur. Cras et felis vestibulum, convallis leo at, tristique neque. Praesent id turpis ipsum. Cras at magna vitae tortor commodo dapibus. Vivamus sit amet dictum sem. Cras ac fringilla est, varius consequat nisl. Mauris ultricies nibh lectus, tincidunt vestibulum est pellentesque vitae. Duis vulputate at sem mollis cursus. Suspendisse molestie justo vel mi ullamcorper ultrices. Aliquam erat volutpat. Donec nisi odio, gravida vitae felis ac, pretium semper massa. Integer bibendum ac mauris vitae vehicula. Etiam auctor mauris sed magna convallis venenatis. Sed eu eleifend nisl, eu tincidunt est. Sed porta urna vel nunc mattis venenatis. Donec ac auctor diam. Etiam ultrices hendrerit nibh, porttitor laoreet lorem bibendum et. Etiam dignissim tortor sit amet sagittis vehicula. Sed tempus felis blandit faucibus dapibus. Aenean molestie lacus non tempus convallis. Integer fringilla diam nisi.",
-                DateAdded = $"{r.Next(32)}/{r.Next(13)}/{r.Next(2023, 2025)}",
-
-                // Property Details
-                Bedrooms = r.Next(1, 6),
-                Bathrooms = r.Next(1, 4),
-                Size = r.Next(70, 170),
-                Tenure = new string[] { "Freehold", "Leasehold" }[r.Next(1)],
-                CouncilTaxBand = $"Band {new string[] { "A", "B", "C", "D", "E" }[r.Next(4)]}",
-                Parking = new string[] { "Yes", "No" }[r.Next(1)],
-                Garden = new string[] { "Yes", "No" }[r.Next(1)],
-                Accessibility = "Ask Agent",
-
-                // Price
-                ListPrice = r.Next(200000, 2000000),
-            };
-
-            propertyCard.Images.Add(imglist[r.Next(imglist.Length - 1)]);
-
-            for (int j = 0; j < 4; j++)
-            {
-                propertyCard.Images.Add(imglist2[r.Next(imglist2.Length - 1)]);
-            }
-
-            propertyCard.PostcodeAverageSale6 = r.Next((int)Math.Round(propertyCard.ListPrice * 0.85, digits: 0), (int)Math.Round(propertyCard.ListPrice * 1.15, 0));
-            propertyCard.PostcodeAverageSale12 = r.Next((int)Math.Round(propertyCard.PostcodeAverageSale6 * 0.85, digits: 0), (int)Math.Round(propertyCard.PostcodeAverageSale6 * 1.15, 0));
-            propertyCard.PostcodeAverageSale24 = r.Next((int)Math.Round(propertyCard.PostcodeAverageSale12 * 0.85, digits: 0), (int)Math.Round(propertyCard.PostcodeAverageSale12 * 1.15, 0));
-
-            propertyCard.PostcodeAverageRent6 = (int)Math.Round(r.Next(20, 70) / 1000m * propertyCard.ListPrice / 12, 0);
-            propertyCard.PostcodeAverageRent12 = r.Next((int)Math.Round(propertyCard.PostcodeAverageRent6 * 0.85, digits: 0), (int)Math.Round(propertyCard.PostcodeAverageRent6 * 1.15, 0));
-            propertyCard.PostcodeAverageRent24 = r.Next((int)Math.Round(propertyCard.PostcodeAverageRent12 * 0.85, digits: 0), (int)Math.Round(propertyCard.PostcodeAverageRent12 * 1.15, 0));
-
-
-            properties.Add(propertyCard);
+            File.ReadAllLines(fileName).ToList().ForEach(property => properties.Add(JsonConvert.DeserializeObject<PropertyCard>(property)));
         }
 
-        return properties;
+        Property_list.LoadProperties(properties, false);
     }
-    #endregion
 }
