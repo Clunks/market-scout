@@ -143,8 +143,9 @@
                                     Style="{DynamicResource label_plist}"
                                     Grid.Row="4"
                                     FontSize="10"
-                                    Text="{Binding DateAdded, StringFormat='Date Added: {0}'}"
+                                    Text="{Binding DateAdded}"
                                     />
+                                    <!--, StringFormat='Date Added: {0}'-->
                             </Grid>
                         </Border>
                         <Border

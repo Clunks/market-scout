@@ -10,8 +10,12 @@ namespace MarketScout.Models
 {
     public class PropertyCard
     {
+        public string PropertyLink { get; set; }
+
         // Images
         public ObservableCollection<string> Images { get; set; } = new ObservableCollection<string>();
+
+        public string FloorPlan { get; set; }
 
         // 
         public string Address { get; set; }
@@ -23,6 +27,8 @@ namespace MarketScout.Models
         public string Description { get; set; }
 
         public string DateAdded { get; set; }
+
+        public string AgentPhone { get; set; }
 
         // Property Details
         public int Bedrooms { get; set; }
@@ -44,26 +50,26 @@ namespace MarketScout.Models
         // Price
         public int ListPrice { get; set; }
 
-        public int PostcodeAverageSale6 { get; set; }
+        //public int PostcodeAverageSale6 { get; set; }
 
-        public int PostcodeAverageSale12 { get; set; }
+        //public int PostcodeAverageSale12 { get; set; }
 
-        public int PostcodeAverageSale24 { get; set; }
+        //public int PostcodeAverageSale24 { get; set; }
 
         public decimal SalesDiscount
         {
             get
             {
-                return 1 - Math.Round((decimal)ListPrice / PostcodeAverageSale6, 3);
+                return 0.085m;//1 - Math.Round((decimal)ListPrice / PostcodeAverageSale6, 3);
             }
         }
 
         // Rent
         public int PostcodeAverageRent6 { get; set; }
 
-        public int PostcodeAverageRent12 { get; set; }
+        //public int PostcodeAverageRent12 { get; set; }
 
-        public int PostcodeAverageRent24 { get; set; }
+        //public int PostcodeAverageRent24 { get; set; }
 
         public decimal ExpectedYeild 
         {
@@ -78,7 +84,7 @@ namespace MarketScout.Models
         {
             get
             {
-                return (int)Math.Round((ExpectedYeild * 1000) + ((Math.Round((decimal)PostcodeAverageSale6 / PostcodeAverageSale24, 3) - 1) * 100) + ((Math.Round((decimal)PostcodeAverageRent6 / PostcodeAverageRent24, 3) - 1) * 100) + (SalesDiscount * 100));
+                return (int)Math.Round((ExpectedYeild * 1000) + /*((Math.Round((decimal)PostcodeAverageSale6 / PostcodeAverageSale24, 3) - 1) * 100) + ((Math.Round((decimal)PostcodeAverageRent6 / PostcodeAverageRent24, 3) - 1) * 100) +*/ (SalesDiscount * 100));
             }
         }
 

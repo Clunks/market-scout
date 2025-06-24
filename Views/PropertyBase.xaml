@@ -106,8 +106,8 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"
                                 />
+                                <!--Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"-->
                         </Grid>
                     </Border>
                     <Border

@@ -133,6 +133,6 @@ public partial class Bookmarks : ContentPage
             File.ReadAllLines(fileName).ToList().ForEach(property => properties.Add(JsonConvert.DeserializeObject<PropertyCard>(property)));
         }
 
-        Property_list.LoadProperties(properties, false);
+        Property_list.LoadProperties(properties);
     }
 }
