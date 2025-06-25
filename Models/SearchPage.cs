@@ -79,13 +79,13 @@ namespace MarketScout.Models
 
         public void InitPropertTypes()
         {
-            foreach (string propertyType in PropertyTypeDict.PropertyTypes)
+            foreach (KeyValuePair<string, string> propertyType in PropertyTypeDict.PropertyTypes)
             {
                 PropertyTypes.Add(new Toggle()
                 {
-                    Text = propertyType,
+                    Text = propertyType.Key,
 
-                    ImageSource = ImageSource.FromFile($"{propertyType.ToLower().Substring(0, 3)}48.png"),
+                    ImageSource = ImageSource.FromFile($"{propertyType.Key.ToLower().Substring(0, 3)}48.png"),
 
                     ContentLayout = new ButtonContentLayout(ButtonContentLayout.ImagePosition.Bottom, 5),
                 });

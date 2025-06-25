@@ -2,9 +2,12 @@ using MarketScout.Models;
 using MarketScout.Pages;
 using Newtonsoft.Json;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Text.Json.Serialization;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 using static PropertyData.ProviderA;
+using static PropertyData.ProviderB;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace MarketScout.Views;
@@ -13,18 +16,49 @@ public partial class PropertyList : ContentView
 {
     ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
+    SearchParams searchParams { get; set; }
+
+    bool AllowFetch {get; set;}
+
     public PropertyList()
     {
+        AllowFetch = false;
+
         InitializeComponent();
-    }
-
-    public void SearchProperties(SearchParams searchParams)
-    {
-        AreaCode areaCode = GetPropertyCode(searchParams.postcode);
-
-        properties = JsonConvert.DeserializeObject<ObservableCollection<PropertyCard>>(GetPropertyData($"{areaCode.type}%5E{areaCode.id}"));
 
         Collection_properties.ItemsSource = properties;
+    }
+
+    public async Task StartSearch(SearchParams searchParamsInput)
+    {
+        searchParams = searchParamsInput;
+
+        properties.Clear();
+
+        searchParams.index = 0;
+
+        searchParams.AreaCode = await GetPropertyCode(searchParams.postcode);
+
+        SearchProperties();
+    }
+
+    public async Task SearchProperties()
+    {
+        AllowFetch = false;
+
+        ObservableCollection<PropertyDetails> propertyDetails = await GetPropertyData(searchParams);
+
+        searchParams.index += propertyDetails.Count;
+
+        foreach (PropertyDetails property in propertyDetails)
+        {
+            if (searchParams.AreaCode.type == "POSTCODE") property.Postcode = searchParams.AreaCode.displayName;
+            else property.Postcode = await GetPostcode(property.Address, $", {searchParams.AreaCode.displayName}");
+
+            properties.Add(JsonConvert.DeserializeObject<PropertyCard>(JsonConvert.SerializeObject(property)));
+        }
+
+        AllowFetch = true;
     }
 
     public void LoadProperties(ObservableCollection<PropertyCard> propertiesInput)
@@ -34,9 +68,23 @@ public partial class PropertyList : ContentView
         Collection_properties.ItemsSource = properties;
 	}
 
-    private void FetchNextData(object sender, EventArgs e)
+    private async void FetchNextData(object sender, EventArgs e)
     {
-        
+        if (AllowFetch)
+        {
+            SearchProperties();
+        }
+    }
+
+    public async void SortProperties(int sortType)
+    {
+        searchParams.sortType = sortType;
+
+        properties.Clear();
+
+        searchParams.index = 0;
+
+        SearchProperties();
     }
 
     private void DeleteItem(object sender, EventArgs e)
@@ -44,7 +92,7 @@ public partial class PropertyList : ContentView
 
     }
 
-    private void BookmarkItem(object sender, EventArgs e)
+    private void BookmarkItem(object sender, EventArgs e)  // Needs Changing
     {
         List<string> bookmarks = new List<string>();
 

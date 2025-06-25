@@ -8,14 +8,14 @@ namespace MarketScout.Dictionaries
 {
     public static class PropertyTypeDict
     {
-        public static List<string> PropertyTypes = new List<string>
+        public static Dictionary<string, string> PropertyTypes = new Dictionary<string, string>
         {
-            "Detached",
-            "Semi detached",
-            "Terraced",
-            "Flat",
-            "Bungalow",
-            "Land",
+            { "Detached", "detached" },
+            { "Semi detached", "semi-detached" },
+            { "Terraced", "terraced" },
+            { "Flat", "flat" },
+            { "Bungalow", "bungalow" },
+            { "Land", "land" }
             //"Park home"
         };
     }

@@ -13,8 +13,6 @@
     <FlexLayout
         Direction="Column"
         Padding="10"
-        
-        
         >
         <Grid
             FlexLayout.Grow="0.75"

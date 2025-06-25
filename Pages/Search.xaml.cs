@@ -4,6 +4,7 @@ using MarketScout.Models;
 using Microsoft.Maui.Layouts;
 using System.Collections.ObjectModel;
 using static Microsoft.Maui.Controls.Button;
+using static PropertyData.ProviderA;
 
 namespace MarketScout.Pages;
 
@@ -196,13 +197,13 @@ public partial class Search : ContentPage
 
         if (toggle.Toggled)
         {
-            searchParams.propertyTypes.Add(toggle.Text);
+            searchParams.propertyTypes.Add(PropertyTypeDict.PropertyTypes.Where(x => x.Key == toggle.Text).First().Value);
 
             toggle.BackgroundColor = PrimaryLightColour;
         }
         else
         {
-            searchParams.propertyTypes.Remove(toggle.Text);
+            searchParams.propertyTypes.Remove(PropertyTypeDict.PropertyTypes.Where(x => x.Key == toggle.Text).First().Value);
 
             toggle.BackgroundColor = PrimaryColour;
         }
@@ -236,6 +237,8 @@ public partial class Search : ContentPage
             DisplayAlert("Invalid Postcode", "Please enter a valid postcode.", "OK");
             return;
         }
+
+        searchParams.index = 0;
 
         Shell.Current.GoToAsync("//TabBar/Properties", new ShellNavigationQueryParameters { { nameof(SearchParams), searchParams } });
     }

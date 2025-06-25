@@ -7,13 +7,21 @@
              xmlns:Views="clr-namespace:MarketScout.Views"
              >
 
-    <Views:PropertyList
-        x:Name="Property_list"
-        
+    <StackLayout
         Padding="10"
-        
-        BackgroundColor="{DynamicResource Background}"
         >
+        <Picker
+            x:Name="Picker_sort_type"
+            ItemsSource="{Binding SortType}"
+            />
+        <Views:PropertyList
+            x:Name="Property_list"
         
-    </Views:PropertyList>
+            Padding="10"
+        
+            BackgroundColor="{DynamicResource Background}"
+            >
+        
+        </Views:PropertyList>
+    </StackLayout>
 </ContentPage>
