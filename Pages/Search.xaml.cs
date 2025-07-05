@@ -2,9 +2,7 @@ using MarketScout.Controls;
 using MarketScout.Dictionaries;
 using MarketScout.Models;
 using Microsoft.Maui.Layouts;
-using System.Collections.ObjectModel;
-using static Microsoft.Maui.Controls.Button;
-using static PropertyData.ProviderA;
+using PropertyData.Models;
 
 namespace MarketScout.Pages;
 
@@ -66,6 +64,7 @@ public partial class Search : ContentPage
     private void PostcodeFocused(object sender, EventArgs args)
     {
         Entry_postcode.Placeholder = "";
+        Entry_postcode.ShowSoftInputAsync(CancellationToken.None);
     }
 
     private void PostcodeUnfocused(object sender, EventArgs args)

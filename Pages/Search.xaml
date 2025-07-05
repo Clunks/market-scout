@@ -15,7 +15,8 @@
         Padding="10"
         >
         <Grid
-            FlexLayout.Grow="0.75"
+            HeightRequest="50"
+            Margin="0,0,0,5"
             >
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="3*" />
@@ -36,56 +37,68 @@
                 SelectedIndexChanged="EditPostcodeRange"
                 />
         </Grid>
-        <FlexLayout
-            FlexLayout.Grow="0.75"
+        <Grid
+            HeightRequest="50"
+            Margin="0,0,0,5"
             >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="3*" />
+                <ColumnDefinition Width="2*" />
+            </Grid.ColumnDefinitions>
             <Picker
                 x:Name="Picker_price_min"
-                FlexLayout.Grow="3"
+                Grid.Column="0"
                 ItemsSource="{Binding PricesMin}"
                 SelectedIndexChanged="EditPriceMin"
                 />
             <Picker
                 x:Name="Picker_price_max"
-                FlexLayout.Grow="3"
+                Grid.Column="1"
                 ItemsSource="{Binding PricesMax}"
                 SelectedIndexChanged="EditPriceMax"
                 />
             <Picker
                 x:Name="Picker_yield_min"
-                FlexLayout.Grow="2"
+                Grid.Column="2"
                 ItemsSource="{Binding Yields}"
                 SelectedIndexChanged="EditYieldMin"
                 />
-        </FlexLayout>
-        <FlexLayout
-            FlexLayout.Grow="0.75"
+        </Grid>
+        <Grid
+            HeightRequest="50"
             >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
             <Picker
                 x:Name="Picker_bedrooms_min"
-                FlexLayout.Grow="1"
+                Grid.Column="0"
                 ItemsSource ="{Binding BedroomsMin}"
                 SelectedIndexChanged="EditBedroomMin"
                 />
             <Picker
                 x:Name="Picker_bedrooms_max"
-                FlexLayout.Grow="1"
+                Grid.Column="1"
                 ItemsSource ="{Binding BedroomsMax}"
                 SelectedIndexChanged="EditBedroomMax"
                 />
             <Picker
                 x:Name="Picker_bathrooms_min"
-                FlexLayout.Grow="1"
+                Grid.Column="2"
                 ItemsSource="{Binding BathroomsMin}"
                 SelectedIndexChanged="EditBathroomMin"
                 />
             <Picker
                 x:Name="Picker_bathrooms_max"
-                FlexLayout.Grow="1"
+                Grid.Column="3"
                 ItemsSource="{Binding BathroomsMax}"
                 SelectedIndexChanged="EditBathroomMax"
                 />
-        </FlexLayout>
+        </Grid>
         <Label
             Style="{DynamicResource label_search}"
             FlexLayout.Grow="0.5"

@@ -1,6 +1,7 @@
 using MarketScout.Dictionaries;
 using MarketScout.Models;
 using Newtonsoft.Json;
+using PropertyData.Models;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Net;

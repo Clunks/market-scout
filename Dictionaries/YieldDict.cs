@@ -10,6 +10,7 @@ namespace MarketScout.Dictionaries
     {
         public static Dictionary<string, int> Yields { get; set; } = new Dictionary<string, int>()
         {
+            { "Min Yeild", -1 },
             { "1%", 1 },
             { "2%", 2 },
             { "3%", 3 },

@@ -10,7 +10,7 @@ namespace MarketScout.Dictionaries
     {
         public static Dictionary<string, int> BathroomsMin = new Dictionary<string, int>
         {
-            { "No min", -1 },
+            { "Min Bath", -1 },
             { "1 Bath", 1 },
             { "2 Bath", 2 },
             { "3 Bath", 3 },

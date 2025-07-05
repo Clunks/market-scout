@@ -32,7 +32,9 @@ namespace MarketScout
             Application.Current.Resources.MergedDictionaries.Add(new ComponentStyles());
             Application.Current.Resources.MergedDictionaries.Add(new Theme());
 
-            Application.Current.Resources.MergedDictionaries.Add(Application.Current.RequestedTheme == AppTheme.Light ? new LightTheme() : new DarkTheme());
+            PropertyData.Util.LightTheme = Application.Current.RequestedTheme == AppTheme.Light ? true : false;
+
+            Application.Current.Resources.MergedDictionaries.Add(PropertyData.Util.LightTheme == true ? new LightTheme() : new DarkTheme());
         }
     }
 }

@@ -6,12 +6,10 @@
              
              x:Name="Property_page"
              
-             xmlns:Models="clr-namespace:MarketScout.Models"
-             x:DataType="Models:PropertyCard"
+             xmlns:PropertyDataModels="clr-namespace:PropertyData.Models;assembly=PropertyData"
+             x:DataType="PropertyDataModels:PropertiesDetails"
              
              xmlns:Views="clr-namespace:MarketScout.Views"
-             
-             xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
              >
     
     <!--
@@ -43,7 +41,7 @@
                 >
                 <CarouselView
                     x:Name="Carousel_images"
-                    ItemsSource="{Binding Images}"
+                    ItemsSource="{Binding images}"
                     IndicatorView="Indicator"
                     >
                     <CarouselView.ItemsLayout>
@@ -59,9 +57,9 @@
                         </ContentView>
                     </CarouselView.EmptyView>
                     <CarouselView.ItemTemplate>
-                        <DataTemplate x:DataType="x:String">
+                        <DataTemplate x:DataType="PropertyDataModels:Image">
                             <ImageButton
-                                Source="{Binding .}"
+                                Source="{Binding srcUrl}"
                                 HeightRequest="225"
                                 Clicked="Enlargeimage"
                                 />

@@ -1,24 +1,20 @@
-using MarketScout.Models;
 using MarketScout.Pages;
 using Newtonsoft.Json;
+using PropertyData.Models;
 using System.Collections.ObjectModel;
-using System.Diagnostics;
-using System.Text.Json.Serialization;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 using static PropertyData.ProviderA;
-using static PropertyData.ProviderB;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace MarketScout.Views;
 
 public partial class PropertyList : ContentView
 {
-    ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
+    ObservableCollection<PropertiesDetails> properties = new ObservableCollection<PropertiesDetails>();
 
-    SearchParams searchParams { get; set; }
+    SearchParams searchParams { get; set; } = new SearchParams();
 
     bool AllowFetch {get; set;}
+
+    CancellationTokenSource taskCanceler { get; set; } = new CancellationTokenSource();
 
     public PropertyList()
     {
@@ -31,60 +27,65 @@ public partial class PropertyList : ContentView
 
     public async Task StartSearch(SearchParams searchParamsInput)
     {
-        searchParams = searchParamsInput;
+        CancelTask();
 
-        properties.Clear();
+        searchParams = searchParamsInput;
 
         searchParams.index = 0;
 
         searchParams.AreaCode = await GetPropertyCode(searchParams.postcode);
 
-        SearchProperties();
+        SearchProperties(taskCanceler.Token);
     }
 
-    public async Task SearchProperties()
+    public async Task SearchProperties(CancellationToken cancellationToken)
     {
         AllowFetch = false;
 
-        ObservableCollection<PropertyDetails> propertyDetails = await GetPropertyData(searchParams);
+        // Get results
+        SearchResults searchResults = await GetPropertiesData(searchParams);
 
-        searchParams.index += propertyDetails.Count;
+        // Remove featured
+        searchResults.properties.RemoveAll(x => x.featuredProperty);
 
-        foreach (PropertyDetails property in propertyDetails)
+        // Set last and next search index
+        searchParams.finalStartIndex = int.Parse(searchResults.pagination.last);
+        searchParams.index = int.Parse(searchResults.pagination.next);
+
+        foreach (PropertiesDetails property in searchResults.properties)
         {
-            if (searchParams.AreaCode.type == "POSTCODE") property.Postcode = searchParams.AreaCode.displayName;
-            else property.Postcode = await GetPostcode(property.Address, $", {searchParams.AreaCode.displayName}");
+            property.propertyDetails = await GetPropertyData(property);
 
-            properties.Add(JsonConvert.DeserializeObject<PropertyCard>(JsonConvert.SerializeObject(property)));
+            //property.soldPropertyTransactions = await GetSaleHistory(property.propertyDetails.encId);
+
+            property.areaSalesAverage = await GetAverageSale(property);
+
+            // area average rent within 6
+
+            if (cancellationToken.IsCancellationRequested) return;
+            properties.Add(property);
         }
 
         AllowFetch = true;
     }
 
-    public void LoadProperties(ObservableCollection<PropertyCard> propertiesInput)
-	{
-        properties = propertiesInput;
-
-        Collection_properties.ItemsSource = properties;
-	}
-
     private async void FetchNextData(object sender, EventArgs e)
     {
-        if (AllowFetch)
+        if (searchParams.finalStartIndex >= searchParams.index && AllowFetch)
         {
-            SearchProperties();
+            SearchProperties(taskCanceler.Token);
         }
     }
 
     public async void SortProperties(int sortType)
     {
-        searchParams.sortType = sortType;
+        CancelTask();
 
-        properties.Clear();
+        searchParams.sortType = sortType;
 
         searchParams.index = 0;
 
-        SearchProperties();
+        SearchProperties(taskCanceler.Token);
     }
 
     private void DeleteItem(object sender, EventArgs e)
@@ -103,17 +104,26 @@ public partial class PropertyList : ContentView
             bookmarks = File.ReadAllLines(fileName).ToList();
         }
 
-        bookmarks.Add(JsonConvert.SerializeObject((PropertyCard)Collection_properties.SelectedItem));
+        bookmarks.Add(JsonConvert.SerializeObject((PropertiesDetails)Collection_properties.SelectedItem));
 
         StreamWriter file = new StreamWriter(fileName);
 
         File.WriteAllLines(fileName, bookmarks.ToArray());
     }
 
-    private void ViewProperty(object sender, TappedEventArgs args)
+    private async void ViewProperty(object sender, TappedEventArgs args)
     {
-        Navigation.PushModalAsync(new Property((PropertyCard)Collection_properties.SelectedItem));
+        Navigation.PushModalAsync(new Pages.Property((PropertiesDetails)Collection_properties.SelectedItem));
 
         Collection_properties.SelectedItem = null;
+    }
+
+    private void CancelTask()
+    {
+        taskCanceler.Cancel();
+
+        properties.Clear();
+
+        taskCanceler = new CancellationTokenSource();
     }
 }

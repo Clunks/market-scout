@@ -1,14 +1,13 @@
 using MarketScout.Models;
 using MarketScout.Views;
 using Microsoft.Maui.Maps;
-using System.Collections;
-using Map = Microsoft.Maui.Controls.Maps.Map;
+using PropertyData.Models;
 
 namespace MarketScout.Pages;
 
 public partial class Property : ContentPage
 {
-    PropertyCard propertyDetails { get; set; }
+    PropertiesDetails propertyDetails { get; set; }
 
     ScrollView FullView { get; set; }
 
@@ -21,7 +20,7 @@ public partial class Property : ContentPage
 		InitializeComponent();
 	}
 
-    public Property(PropertyCard propertyDetailsInput)
+    public Property(PropertiesDetails propertyDetailsInput)
     {
         propertyDetails = propertyDetailsInput;
 

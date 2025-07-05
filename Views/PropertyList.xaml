@@ -4,7 +4,8 @@
              
              x:Class="MarketScout.Views.PropertyList"
              
-             xmlns:Models="clr-namespace:MarketScout.Models"
+             xmlns:PropertyDataModels="clr-namespace:PropertyData.Models;assembly=PropertyData"
+             x:DataType="PropertyDataModels:PropertiesDetails"
              >
     <CollectionView
         x:Name="Collection_properties"
@@ -40,8 +41,8 @@
         </CollectionView.Header>-->
         <CollectionView.ItemTemplate>
             <DataTemplate
-            x:DataType="Models:PropertyCard"
             >
+            <!--x:DataType="Models:PropertyCard"-->
                 <SwipeView>
                     <!--<SwipeView.LeftItems>
                         <SwipeItems
@@ -97,7 +98,7 @@
                             >
                             <Image
                                 x:Name="Image"
-                                Source="{Binding Images[0]}"
+                                Source="{Binding images[0]}"
                                 />
                         </Border>
                         <Border
@@ -111,39 +112,34 @@
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
                                 </Grid.RowDefinitions>
                                 <Label
                                     Style="{DynamicResource label_plist}"
                                     Grid.Row="0"
                                     LineBreakMode="TailTruncation"
-                                    Text="{Binding Address}"
+                                    Text="{Binding displayAddress}"
                                     />
                                 <Label
                                     Style="{DynamicResource label_plist}"
                                     Grid.Row="1"
                                     FontAttributes="None"
-                                    Text="{Binding PropertyType}"
+                                    Text="{Binding propertySubType}"
                                     />
                                 <Label
                                     Style="{DynamicResource label_plist}"
                                     Grid.Row="2"
-                                    Text="{Binding StationDist, StringFormat='{0} km from nearest station'}"
+                                    FontAttributes="None"
+                                    FontSize="10"
+                                    LineBreakMode="TailTruncation"
+                                    LineHeight="1.25"
+                                    MaxLines="3"
+                                    Text="{Binding propertyDetails.text.description}"
                                     />
                                 <Label
                                     Style="{DynamicResource label_plist}"
                                     Grid.Row="3"
-                                    FontAttributes="None"
                                     FontSize="10"
-                                    LineBreakMode="TailTruncation"
-                                    MaxLines="3"
-                                    Text="{Binding Description}"
-                                    />
-                                <Label
-                                    Style="{DynamicResource label_plist}"
-                                    Grid.Row="4"
-                                    FontSize="10"
-                                    Text="{Binding DateAdded}"
+                                    Text="{Binding addedOrReduced}"
                                     />
                                     <!--, StringFormat='Date Added: {0}'-->
                             </Grid>
@@ -165,7 +161,7 @@
                                 <Label
                                     Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-                                    Text="{Binding ListPrice, StringFormat='{0:C0}'}"
+                                    Text="{Binding price.amount, StringFormat='{0:C0}'}"
                                     />
                             </Grid>
                         </Border>
@@ -186,7 +182,7 @@
                                 <Label
                                     Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-                                    Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
+                                    Text="{Binding PredictedYeild, StringFormat='{0:P1}'}"
                                     />
                             </Grid>
                         </Border>
@@ -207,18 +203,18 @@
                                 <Label
                                     Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-                                    Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                                    Text="{Binding areaRentAverage, StringFormat='{0:C0}'}"
                                     />
                             </Grid>
                         </Border>
                         <Border
                             Grid.Column="3"
                             Grid.Row="1"
-                            Stroke="{Binding ScoreColor}"
-                            BackgroundColor="{Binding ScoreColor}"
+                            Stroke="{Binding SearchScoreColor}"
+                            BackgroundColor="{Binding SearchScoreColor}"
                             >
                             <Grid
-                                BackgroundColor="{Binding ScoreColor}"
+                                BackgroundColor="{Binding SearchScoreColor}"
                                 >
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
@@ -228,14 +224,14 @@
                                     Style="{DynamicResource label_bordered}"
                                     Grid.Row="0"
                                     Text="Our Rating:"
-                                    BackgroundColor="{Binding ScoreColor}"
+                                    BackgroundColor="{Binding SearchScoreColor}"
                                     TextColor="{DynamicResource TextDark}"
                                     />
                                 <Label
                                     Style="{DynamicResource label_bordered}"
                                     Grid.Row="1"
-                                    Text="{Binding Score, StringFormat='{0}/100'}"
-                                    BackgroundColor="{Binding ScoreColor}"
+                                    Text="{Binding SearchScore, StringFormat='{0}/100'}"
+                                    BackgroundColor="{Binding SearchScoreColor}"
                                     TextColor="{DynamicResource TextDark}"
                                     />
                             </Grid>

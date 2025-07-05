@@ -1,5 +1,6 @@
 using MarketScout.Models;
 using Newtonsoft.Json;
+using PropertyData.Models;
 using System.Collections.ObjectModel;
 using System.Reflection.PortableExecutable;
 
@@ -124,15 +125,15 @@ public partial class Bookmarks : ContentPage
 
     private void Page_selected(object sender, EventArgs e)
     {
-        ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
+        //ObservableCollection<PropertyCard> properties = new ObservableCollection<PropertyCard>();
 
-        string fileName = System.IO.Path.Combine(FileSystem.Current.AppDataDirectory, "Bookmarks.txt");
+        //string fileName = System.IO.Path.Combine(FileSystem.Current.AppDataDirectory, "Bookmarks.txt");
 
-        if (File.Exists(fileName))
-        {
-            File.ReadAllLines(fileName).ToList().ForEach(property => properties.Add(JsonConvert.DeserializeObject<PropertyCard>(property)));
-        }
+        //if (File.Exists(fileName))
+        //{
+        //    File.ReadAllLines(fileName).ToList().ForEach(property => properties.Add(JsonConvert.DeserializeObject<PropertyCard>(property)));
+        //}
 
-        Property_list.LoadProperties(properties);
+        //Property_list.LoadProperties(properties);
     }
 }

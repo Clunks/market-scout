@@ -6,8 +6,8 @@
              
              x:Name="Property_base"
              
-             xmlns:Models="clr-namespace:MarketScout.Models"
-             x:DataType="Models:PropertyCard"
+             xmlns:PropertyDataModels="clr-namespace:PropertyData.Models;assembly=PropertyData"
+             x:DataType="PropertyDataModels:PropertiesDetails"
              
              xmlns:maps="http://schemas.microsoft.com/dotnet/2021/maui/maps"
              >
@@ -36,22 +36,22 @@
                     <Label
                         Style="{DynamicResource label_property_left_l}"
                         Grid.Row="0"
-                        Text="{Binding Address}"
+                        Text="{Binding displayAddress}"
                         />
                     <Label
                         Style="{DynamicResource label_property_left_l}"
                         Grid.Row="1"
-                        Text="{Binding ListPrice, StringFormat='List Price: {0:C0}'}"
+                        Text="{Binding price.amount, StringFormat='List Price: {0:C0}'}"
                         />
                 </Grid>
             </Border>
             <Border
                 Grid.Column="1"
-                Stroke="{Binding ScoreBorder}"
-                BackgroundColor="{Binding ScoreColor}"
+                Stroke="{Binding SearchScoreColor}"
+                BackgroundColor="{Binding SearchScoreColor}"
                 >
                 <Grid
-                    BackgroundColor="{Binding ScoreColor}"
+                    BackgroundColor="{Binding SearchScoreColor}"
                     >
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto" />
@@ -61,14 +61,14 @@
                         Style="{DynamicResource label_property_center_l}"
                         Grid.Row="0"
                         Text="Our Rating:"
-                        BackgroundColor="{Binding ScoreColor}"
+                        BackgroundColor="{Binding SearchScoreColor}"
                         TextColor="{DynamicResource TextDark}"
                         />
                     <Label
                     Style="{DynamicResource label_property_center_l}"
                         Grid.Row="1"
-                        Text="{Binding Score, StringFormat='{0}/100'}"
-                        BackgroundColor="{Binding ScoreColor}"
+                        Text="{Binding SearchScore, StringFormat='{0}/100'}"
+                        BackgroundColor="{Binding SearchScoreColor}"
                         TextColor="{DynamicResource TextDark}"
                         />
                 </Grid>
@@ -146,7 +146,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding PostcodeAverageRent6, StringFormat='{0:C0}'}"
+                                Text="{Binding areaRentAverage, StringFormat='{0:C0}'}"
                                 />
                         </Grid>
                     </Border>
@@ -166,7 +166,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding ExpectedYeild, StringFormat='{0:P1}'}"
+                                Text="{Binding PredictedYeild, StringFormat='{0:P1}'}"
                                 />
                         </Grid>
                     </Border>
@@ -195,7 +195,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_s}"
                                 Grid.Row="1"
-                                Text="{Binding PropertyType}"
+                                Text="{Binding propertySubType}"
                                 />
                         </Grid>
                     </Border>
@@ -215,7 +215,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_s}"
                                 Grid.Row="1"
-                                Text="{Binding Bedrooms}"
+                                Text="{Binding bedrooms}"
                                 />
                         </Grid>
                     </Border>
@@ -235,7 +235,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_s}"
                                 Grid.Row="1"
-                                Text="{Binding Bathrooms}"
+                                Text="{Binding bathrooms}"
                                 />
                         </Grid>
                     </Border>
@@ -255,7 +255,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_s}"
                                 Grid.Row="1"
-                                Text="{Binding Size, StringFormat='{0} Sqmt'}"
+                                Text="{Binding Size}"
                                 />
                         </Grid>
                     </Border>
@@ -275,21 +275,51 @@
                             <Label
                                 Style="{DynamicResource label_property_center_s}"
                                 Grid.Row="1"
-                                Text="{Binding Tenure}"
+                                Text="{Binding tenure.tenureType}"
                                 />
                         </Grid>
                     </Border>
                 </Grid>
                 <!--key features-->
                 <Label
+                    Style="{DynamicResource label_property_left_l}"
+                    Text="Key Features"
+                    />
+                <CollectionView
+                    x:Name="Collection_key_features"
+                    ItemsSource="{Binding propertyDetails.keyFeatures}"
+                    SelectionMode="None"
+                    >
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout
+                            Orientation="Vertical"
+                            Span="2"
+                            VerticalItemSpacing="5"
+                            />
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="x:String">
+                            <Label
+                                Style="{DynamicResource label_property_left_m}"
+                                FontAttributes="None"
+                                LineBreakMode="WordWrap"
+                                Text="{Binding ., StringFormat='• {0}'}"
+                                />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <Label
+                    Style="{DynamicResource label_property_left_l}"
+                    Text="Description"
+                    />
+                <Label
                     Style="{DynamicResource label_property_left_m}"
                     x:Name="Label_description"
-            
                     FontAttributes="None"
                     LineBreakMode="WordWrap"
+                    LineHeight="1.25"
                     MaxLines="5"
-            
-                    Text="{Binding Description}"
+                    Text="{Binding propertyDetails.text.description}"
                     />
                 <Button
                     x:Name="Button_show_more"
@@ -320,7 +350,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding CouncilTaxBand}"
+                                Text="{Binding propertyDetails.livingCosts.councilTaxBand, StringFormat='Band: {0}'}"
                                 />
                         </Grid>
                     </Border>
@@ -340,7 +370,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding Parking}"
+                                Text="{Binding propertyDetails.features.parking[0].displayText}"
                                 />
                         </Grid>
                     </Border>
@@ -360,7 +390,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding Garden}"
+                                Text="{Binding propertyDetails.features.garden[0].displayText}"
                                 />
                         </Grid>
                     </Border>
@@ -380,7 +410,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding Accessibility}"
+                                Text="{Binding propertyDetails.features.accessibility[0].displayText}"
                                 />
                         </Grid>
                     </Border>
