@@ -56,7 +56,7 @@ public partial class PropertyList : ContentView
         {
             property.propertyDetails = await GetPropertyData(property);
 
-            //property.soldPropertyTransactions = await GetSaleHistory(property.propertyDetails.encId);
+            property.soldPropertyTransactions = await GetSaleHistory(property.propertyDetails.encId);
 
             property.areaSalesAverage = await GetAverageSale(property);
 

@@ -98,7 +98,7 @@
                             >
                             <Image
                                 x:Name="Image"
-                                Source="{Binding images[0]}"
+                                Source="{Binding images[0].srcUrl}"
                                 />
                         </Border>
                         <Border
