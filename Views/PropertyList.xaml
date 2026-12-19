@@ -11,7 +11,7 @@
         x:Name="Collection_properties"
 
         RemainingItemsThreshold="5"
-        ItemSizingStrategy="MeasureFirstItem"
+        ItemSizingStrategy="MeasureAllItems"
         SelectionMode="Single"
         
         RemainingItemsThresholdReached="FetchNextData"
@@ -37,7 +37,6 @@
                 BackgroundColor="{DynamicResource Background}"
                 TextColor="{DynamicResource Foreground}"
                 />
-            --><!--sort options price asc desc etc--><!--
         </CollectionView.Header>-->
         <CollectionView.ItemTemplate>
             <DataTemplate
@@ -108,10 +107,10 @@
                             >
                             <Grid>
                                 <Grid.RowDefinitions>
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
-                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="3*" />
+                                    <RowDefinition Height="*" />
                                 </Grid.RowDefinitions>
                                 <Label
                                     Style="{DynamicResource label_plist}"
@@ -133,7 +132,7 @@
                                     LineBreakMode="TailTruncation"
                                     LineHeight="1.25"
                                     MaxLines="3"
-                                    Text="{Binding propertyDetails.text.description}"
+                                    Text="{Binding _summary}"
                                     />
                                 <Label
                                     Style="{DynamicResource label_plist}"

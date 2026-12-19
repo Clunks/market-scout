@@ -106,8 +106,8 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
+                                Text="{Binding areaSalesAverage, StringFormat='{0:C0}'}"
                                 />
-                                <!--Text="{Binding PostcodeAverageSale6, StringFormat='{0:C0}'}"-->
                         </Grid>
                     </Border>
                     <Border
@@ -280,7 +280,6 @@
                         </Grid>
                     </Border>
                 </Grid>
-                <!--key features-->
                 <Label
                     Style="{DynamicResource label_property_left_l}"
                     Text="Key Features"
@@ -319,7 +318,7 @@
                     LineBreakMode="WordWrap"
                     LineHeight="1.25"
                     MaxLines="5"
-                    Text="{Binding propertyDetails.text.description}"
+                    Text="{Binding propertyDetails.text.descriptionText}"
                     />
                 <Button
                     x:Name="Button_show_more"
@@ -370,7 +369,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding propertyDetails.features.parking[0].displayText}"
+                                Text="{Binding propertyDetails.features.parkingValue}"
                                 />
                         </Grid>
                     </Border>
@@ -390,7 +389,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding propertyDetails.features.garden[0].displayText}"
+                                Text="{Binding propertyDetails.features.gardenValue}"
                                 />
                         </Grid>
                     </Border>
@@ -410,7 +409,7 @@
                             <Label
                                 Style="{DynamicResource label_property_center_m}"
                                 Grid.Row="1"
-                                Text="{Binding propertyDetails.features.accessibility[0].displayText}"
+                                Text="{Binding propertyDetails.features.accessibilityValue}"
                                 />
                         </Grid>
                     </Border>

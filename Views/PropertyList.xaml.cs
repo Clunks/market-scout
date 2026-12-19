@@ -2,6 +2,7 @@ using MarketScout.Pages;
 using Newtonsoft.Json;
 using PropertyData.Models;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using static PropertyData.ProviderA;
 
 namespace MarketScout.Views;
@@ -50,23 +51,32 @@ public partial class PropertyList : ContentView
 
         // Set last and next search index
         searchParams.finalStartIndex = int.Parse(searchResults.pagination.last);
-        searchParams.index = int.Parse(searchResults.pagination.next);
+        searchParams.index = searchResults.pagination.next == null ? 0 : int.Parse(searchResults.pagination.next);
+
+        int count = 0;
 
         foreach (PropertiesDetails property in searchResults.properties)
         {
-            property.propertyDetails = await GetPropertyData(property);
+            Debug.WriteLine("Reading...");
 
-            property.soldPropertyTransactions = await GetSaleHistory(property.propertyDetails.encId);
+            // Broken 
+            //property.propertyDetails = await GetPropertyData(property);
 
-            property.areaSalesAverage = await GetAverageSale(property);
+            //property.soldPropertyTransactions = await GetSaleHistory(property.propertyDetails.encId);
+
+            //property.areaSalesAverage = await GetAverageSale(property);
 
             // area average rent within 6
 
             if (cancellationToken.IsCancellationRequested) return;
             properties.Add(property);
+
+            count++;
+            Debug.WriteLine(count);
         }
 
         AllowFetch = true;
+        Debug.WriteLine("Allow Fetch");
     }
 
     private async void FetchNextData(object sender, EventArgs e)
